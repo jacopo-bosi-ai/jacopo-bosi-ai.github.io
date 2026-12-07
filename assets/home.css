@@ -1,0 +1,71 @@
+/* Home. Variabili, sfondo, schede e piede in base.css. */
+.apertura{padding-bottom:70px}
+/* la parola chiave messa a fuoco: gli angoli si stringono una volta, all'apertura */
+.mira{position:relative;display:inline-block;padding:0 .14em}
+.mira::before,.mira::after{content:"";position:absolute;width:.3em;height:.3em;border:0 solid var(--tx);pointer-events:none}
+.mira::before{top:0;left:-.04em;border-width:3px 0 0 3px;animation:mira-alto .8s var(--ease) .55s both}
+.mira::after{bottom:-.04em;right:-.04em;border-width:0 3px 3px 0;animation:mira-basso .8s var(--ease) .55s both}
+@keyframes mira-alto{from{opacity:0;transform:translate(-.35em,-.35em)}}
+@keyframes mira-basso{from{opacity:0;transform:translate(.35em,.35em)}}
+.apertura .vai{margin-top:34px}
+
+.parte{border-top:1px solid var(--ln);padding:56px 0 66px}
+.occhiello{font-family:JBM,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mu);margin-bottom:28px}
+.parte .griglia{margin-top:0}
+
+/* come lavoro: quattro passi su un binario */
+.binario{position:relative;height:2px;margin:0 12.5% 24px;background:var(--ln)}
+.binario i{position:absolute;inset:0;background:var(--rec);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .55s var(--ease)}
+.binario u{position:absolute;top:-5px;left:calc(var(--p,0) * 100%);width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 5px rgba(255,74,46,.18);transition:left .55s var(--ease)}
+.metodo{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metodo button{display:block;width:100%;height:100%;text-align:left;border:1px solid var(--ln);background:var(--sf);padding:16px 16px 18px;transition:border-color .25s,background .25s,transform .35s var(--ease)}
+.metodo button:hover{border-color:var(--mu);transform:translateY(-3px)}
+.metodo button[aria-pressed="true"]{border-color:var(--rec);background:var(--sf2)}
+.metodo i{display:block;font-style:normal;font-family:JBM,monospace;font-size:11px;color:var(--mu)}
+.metodo b{display:block;font-size:17px;line-height:1.25;margin-top:8px}
+.metodo .testo{display:block;color:var(--mu);font-size:14px;margin-top:8px}
+.dettaglio{margin-top:16px;border-left:2px solid var(--rec);background:var(--sf);padding:18px 20px;font-size:18px;min-height:64px}
+.dettaglio.nuovo{animation:comparsa .4s var(--ease)}
+@keyframes comparsa{from{opacity:0;transform:translateY(8px)}}
+
+/* percorso: la linea si riempie scorrendo */
+.linea{position:relative;max-width:780px}
+.linea::before,.piena{content:"";position:absolute;left:131px;top:26px;bottom:26px;width:2px;background:var(--ln)}
+.piena{background:var(--rec);transform:scaleY(1);transform-origin:top;z-index:1}
+.js .piena{transform:scaleY(0)}
+.percorso{list-style:none}
+.percorso li{display:grid;grid-template-columns:110px 44px minmax(0,1fr);grid-template-areas:"anni nodo tappa";padding:7px 0}
+.anni{grid-area:anni;padding-top:19px;text-align:right;font-family:JBM,monospace;font-size:12px;color:var(--mu);transition:color .3s}
+.nodo{grid-area:nodo;position:relative;z-index:2}
+.nodo::after{content:"";position:absolute;left:15px;top:21px;box-sizing:border-box;width:14px;height:14px;border-radius:50%;background:var(--bg);border:1px solid var(--mu);transition:background .3s,border-color .3s,box-shadow .3s}
+.tappa{grid-area:tappa;border:1px solid var(--ln);background:var(--sf);padding:15px 18px;transition:border-color .3s,transform .35s var(--ease)}
+.tappa:hover{border-color:var(--mu);transform:translateX(5px)}
+.tappa b{display:block;font-size:17px;line-height:1.3}
+.tappa p{color:var(--mu);font-size:14.5px;margin-top:4px}
+.passata .anni{color:var(--tx)}
+.passata .nodo::after{background:var(--rec);border-color:var(--rec)}
+.percorso li:last-child.passata .nodo::after{box-shadow:0 0 0 5px rgba(255,74,46,.2)}
+
+.frase{max-width:840px;padding:26px 30px;font-size:clamp(22px,3.1vw,32px);line-height:1.32;letter-spacing:-.01em}
+
+/* senza JavaScript restano leggibili tutti i passi */
+.js-only{display:none}
+.js .js-only{display:block}
+.js .metodo .testo{display:none}
+
+@media (max-width:760px){
+  .parte{padding:42px 0 48px}
+  /* i passi in colonna: il testo si apre dentro quello toccato */
+  .js .binario.js-only,.js .dettaglio.js-only{display:none}
+  .metodo{grid-template-columns:1fr;gap:8px}
+  .metodo button{padding:14px}
+  .metodo button:hover{transform:none}
+  .js .metodo button[aria-pressed="true"] .testo{display:block;animation:comparsa .35s var(--ease)}
+  .linea::before,.piena{left:11px}
+  .percorso li{grid-template-columns:32px minmax(0,1fr);grid-template-areas:"nodo anni" "nodo tappa"}
+  .anni{text-align:left;padding:8px 0 6px}
+  .nodo::after{left:5px;top:9px}
+  .linea::before,.piena{top:21px}
+  .tappa{padding:12px 14px}
+  .frase{padding:18px 16px}
+}

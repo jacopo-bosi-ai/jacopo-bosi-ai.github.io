@@ -1,0 +1,99 @@
+/* Pagina Contenuti. Variabili, sfondo, schede e piede in base.css; sezioni, riquadri e limiti in lavori.css. */
+
+/* ---------- apertura: testo a sinistra, showreel a destra ---------- */
+.cont-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center}
+.cont-hero h1{font-size:clamp(36px,5.2vw,60px)}
+.numeri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:34px;max-width:520px}
+.num{border:1px solid var(--ln);background:var(--sf);padding:16px 16px 18px;transition:border-color .25s,transform .35s var(--ease)}
+.num:hover{border-color:var(--rec);transform:translateY(-3px)}
+.num b{display:block;font-size:40px;line-height:1;letter-spacing:-.03em}
+.num b i{font-style:normal;color:var(--rec)}
+.num > span{display:block;margin-top:10px;font-family:JBM,monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+
+/* showreel: cornice con REC e timecode, fuori dal video (che ha già i suoi); il punto lampeggia solo mentre il video gira */
+.schermo{margin:0;border:1px solid var(--ln);background:var(--sf);box-shadow:0 34px 64px -34px rgba(0,0,0,.95)}
+.s-barra{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid var(--ln)}
+.s-barra .mono{font-size:11px;letter-spacing:.06em;white-space:nowrap}
+.rl{display:inline-flex;align-items:center;color:var(--tx)}
+.rl .dot{margin-right:8px}
+.schermo:not(.in-onda) .rl .dot{animation:none;opacity:.45}
+.tc{font-variant-numeric:tabular-nums;color:var(--tx)}
+.s-quadro{position:relative;aspect-ratio:4/5;background:#000}
+/* contain: il riquadro è già 4:5 come il video; a schermo intero il formato resta intero, con le bande ai lati */
+.s-quadro video{display:block;width:100%;height:100%;object-fit:contain}
+.avvia{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:none;align-items:center;gap:12px;padding:14px 20px;border:1px solid var(--rec);background:rgba(7,10,20,.78);font-family:JBM,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;transition:background .3s,opacity .35s}
+.avvia span{color:var(--rec)}
+.avvia:hover{background:rgba(255,74,46,.22)}
+.js .avvia{display:flex}
+.in-onda .avvia{opacity:0;pointer-events:none}
+
+/* ---------- lavori per settore: pellicola di fotogrammi ---------- */
+.settori{display:grid;gap:56px;margin-top:34px}
+.st-testa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 36px;align-items:end;margin-bottom:18px}
+.st-testa p{color:var(--mu);font-size:15.5px}
+h3.st-tit{margin:8px 0 0;font-family:SG,system-ui,sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.015em;text-transform:none;font-weight:700;color:var(--tx)}
+.pellicola{display:flex;gap:8px;height:clamp(300px,36vw,380px)}
+.fot{position:relative;flex:1 1 0;min-width:0;margin:0;overflow:hidden;border:1px solid var(--ln);background:var(--sf);transition:flex-grow .55s var(--ease),border-color .3s,opacity .35s}
+.fot img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
+.fot figcaption{position:absolute;left:12px;bottom:10px;font-size:10px;color:#fff;opacity:.85;text-shadow:0 1px 4px #000}
+/* gli angoli del mirino entrano e si stringono sul fotogramma indicato */
+.fot::before,.fot::after,.angoli::before,.angoli::after{content:"";position:absolute;z-index:2;width:24px;height:24px;border:0 solid var(--tx);opacity:0;pointer-events:none;transition:all .4s var(--ease)}
+.fot::before,.angoli::before{top:8px;left:8px;border-width:2px 0 0 2px}
+.fot::after,.angoli::after{bottom:8px;right:8px;border-width:0 2px 2px 0}
+.fot:hover::before,.fot:focus-visible::before{top:16px;left:16px;width:18px;height:18px;opacity:1}
+.fot:hover::after,.fot:focus-visible::after{bottom:16px;right:16px;width:18px;height:18px;opacity:1}
+.fot:hover,.fot:focus-visible{flex-grow:3.2;border-color:#3F5390;outline:none}
+/* gli altri si attenuano con il mouse sopra o con la tastiera: un clic non deve lasciare tutto scurito */
+.pellicola:hover .fot:not(:hover){opacity:.55}
+.pellicola:has(.fot:focus-visible) .fot:not(:focus-visible){opacity:.55}
+
+/* ---------- regia in 3D ---------- */
+.guida{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;align-items:start}
+.g-scena{position:relative;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--ln);background:#0A0D18}
+.angoli::before,.angoli::after{opacity:.8;width:20px;height:20px}
+.angoli::before{top:12px;left:12px}.angoli::after{bottom:12px;right:12px}
+.g-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s;-webkit-user-drag:none;user-select:none}
+.g-img.fit{object-fit:contain}
+.g-img.on{opacity:1}
+.g-seq{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.g-seq.on{opacity:1}
+.g-seq img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s;-webkit-user-drag:none;user-select:none}
+.g-seq img.on{opacity:1}
+.g-tag{position:absolute;left:38px;top:14px;z-index:3;padding:4px 9px;background:rgba(7,10,20,.72);color:#fff}
+.g-passi{list-style:none;display:grid;gap:10px}
+.g-passi button{display:block;width:100%;text-align:left;border:1px solid var(--ln);background:var(--sf);padding:14px 16px 16px;transition:border-color .25s,background .25s,transform .35s var(--ease)}
+.g-passi button:hover{border-color:var(--mu)}
+.g-passi button[aria-pressed="true"]{border-color:var(--rec);background:var(--sf2);transform:translateX(4px)}
+.g-passi i{font-style:normal;font-family:JBM,monospace;font-size:11px;color:var(--mu)}
+.g-passi b{display:block;font-size:17px;margin-top:4px}
+.g-passi .testo{display:block;color:var(--mu);font-size:14px;margin-top:5px}
+.g-passi button[aria-pressed="true"] i{color:var(--rec)}
+
+/* ---------- strumenti ---------- */
+.strum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.strum .tags{margin-top:14px}
+.limits{margin-top:0}
+
+/* non si seleziona e non si trascina: scoraggia il salvataggio (non lo impedisce) */
+.senza-salvare img,.senza-salvare video{-webkit-user-drag:none;-webkit-touch-callout:none}
+
+@media (max-width:900px){
+  .cont-hero{gap:36px}
+}
+@media (max-width:760px){
+  .cont-hero{grid-template-columns:1fr}
+  .c-video{max-width:420px}
+  .numeri{max-width:none}
+  .num b{font-size:32px}
+  .st-testa{grid-template-columns:1fr}
+  .guida{grid-template-columns:1fr}
+  .strum{grid-template-columns:1fr}
+}
+/* senza mouse (telefono) o su schermi stretti la pellicola scorre di lato */
+@media (hover:none),(max-width:760px){
+  .pellicola{overflow-x:auto;scroll-snap-type:x mandatory;height:clamp(260px,72vw,340px);scrollbar-width:thin;scrollbar-color:var(--ln) transparent}
+  .fot{flex:0 0 58%;scroll-snap-align:start}
+  .fot:hover,.fot:focus-visible{flex-grow:0}
+  .pellicola:hover .fot:not(:hover){opacity:1}
+  .pellicola:has(.fot:focus-visible) .fot:not(:focus-visible){opacity:1}
+}

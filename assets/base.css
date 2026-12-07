@@ -1,0 +1,163 @@
+/* Portfolio GitHub: stile comune a tutte le pagine (campione approvato il 5/12/2026, sfondo B blu elettrico). */
+@font-face{font-family:SG;src:url(SpaceGrotesk.ttf);font-weight:300 700;font-display:swap}
+@font-face{font-family:JBM;src:url(JetBrainsMono.ttf);font-weight:100 800;font-display:swap}
+:root{--bg:#06080F;--testa:#070A14;--sf:rgba(17,23,40,.9);--sf2:#182038;--ln:#25304D;--tx:#ECEAE4;--mu:#A2AABF;--rec:#FF4A2E;--ok:#7FC99A;--warn:#E9C46A;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{font-family:SG,system-ui,sans-serif;color:var(--tx);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rec);outline-offset:4px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:22px;padding-right:22px}
+.mono{font-family:JBM,monospace;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--mu)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rec);margin-right:9px;animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* ---------- sfondo blu elettrico: livelli fissi, si sposta solo la luce (transform) ---------- */
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--bg)}
+#bg i{position:absolute;display:block}
+#bg .base{inset:0;background:radial-gradient(78% 62% at 104% 24%,rgba(30,70,255,.34),transparent 70%),
+  radial-gradient(70% 66% at -6% 102%,rgba(14,40,196,.4),transparent 72%),linear-gradient(180deg,#070A14,#070A16 52%,#03040A)}
+#bg .lume{left:0;top:0;width:900px;height:900px;margin:-450px 0 0 -450px;will-change:transform;transform:translate3d(70vw,32vh,0);
+  background:radial-gradient(closest-side,rgba(64,112,255,.27),rgba(28,62,232,.12) 46%,transparent)}
+#bg .grana{inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+#bg .vignetta{inset:0;background:radial-gradient(130% 100% at 50% 25%,transparent 42%,rgba(0,0,0,.6) 100%)}
+
+/* ---------- intestazione e menu ---------- */
+.testata{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--testa) 76%,rgba(7,10,20,.6));view-transition-name:testata}
+.testata::after{content:"";position:absolute;left:0;right:0;top:100%;height:48px;pointer-events:none;background:linear-gradient(180deg,rgba(7,10,20,.6),rgba(7,10,20,0))}
+.testata .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:18px;padding-bottom:20px;flex-wrap:wrap}
+.logo img{display:block;height:34px;width:auto}
+.menu{display:flex;gap:4px;margin-left:auto}
+.menu a{position:relative;padding:9px 13px 13px;font-family:JBM,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--mu);transition:color .25s}
+.menu a::before,.menu a::after{content:"";position:absolute;width:7px;height:7px;border:0 solid var(--tx);opacity:0;transition:all .3s var(--ease)}
+.menu a::before{top:-4px;left:-4px;border-width:1.5px 0 0 1.5px}
+.menu a::after{bottom:2px;right:-4px;border-width:0 1.5px 1.5px 0}
+.menu a:hover{color:var(--tx)}
+.menu a:hover::before{top:2px;left:3px;opacity:1}
+.menu a:hover::after{bottom:7px;right:3px;opacity:1}
+.menu a[aria-current="page"]{color:var(--tx)}
+.menu .rec{position:absolute;left:50%;bottom:0;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--rec);box-shadow:0 0 0 3px rgba(255,74,46,.18);view-transition-name:punto}
+
+/* "Contatti": non è una pagina, porta al piede; si distingue appena (top:-2px la allinea alle scritte del menu) */
+.testa-contatti{position:relative;top:-2px;padding:7px 12px;border:1px solid rgba(255,74,46,.55);font-family:JBM,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:border-color .25s,background .25s}
+.testa-contatti:hover,.testa-contatti:focus-visible{border-color:var(--rec);background:rgba(255,74,46,.16)}
+
+/* ---------- passaggio tra le pagine, dove il browser lo supporta ---------- */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:esce .17s ease both}
+::view-transition-new(root){animation:entra .42s var(--ease) both}
+::view-transition-group(punto){animation-duration:.5s;animation-timing-function:var(--ease)}
+@keyframes esce{to{opacity:0;transform:scale(.99)}}
+@keyframes entra{from{opacity:0;transform:scale(1.015)}}
+
+/* ---------- apertura di pagina ---------- */
+.hero{padding-top:46px;padding-bottom:62px}
+h1{font-size:clamp(40px,7.4vw,78px);line-height:1.02;letter-spacing:-.03em;font-weight:700;margin-top:18px}
+h1 em{font-style:normal;color:var(--rec)}
+.lead{max-width:620px;margin-top:20px;color:var(--mu);font-size:18px}
+
+/* messa a fuoco: gli angoli si stringono sull'elemento indicato */
+.fuoco-el{position:relative}
+.fuoco-el::before,.fuoco-el::after{content:"";position:absolute;width:18px;height:18px;border:0 solid var(--tx);opacity:.28;pointer-events:none;transition:all .38s var(--ease)}
+.fuoco-el::before{top:-11px;left:-11px;border-width:2px 0 0 2px}
+.fuoco-el::after{bottom:-11px;right:-11px;border-width:0 2px 2px 0}
+.fuoco-el:hover::before,.fuoco-el:focus-visible::before{top:-2px;left:-2px;width:26px;height:26px;opacity:1}
+.fuoco-el:hover::after,.fuoco-el:focus-visible::after{bottom:-2px;right:-2px;width:26px;height:26px;opacity:1}
+.fuoco-el.quieto::before,.fuoco-el.quieto::after{opacity:0}
+.fuoco-el.quieto:hover::before,.fuoco-el.quieto:hover::after{opacity:1}
+
+.griglia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:46px}
+.card{display:block;text-decoration:none;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(20,28,50,.92),rgba(10,14,28,.92));padding:22px 22px 24px;box-shadow:0 16px 36px -22px rgba(0,0,0,.9);transition:transform .38s var(--ease),border-color .3s,box-shadow .38s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);border-color:#3F5390;box-shadow:0 30px 52px -24px rgba(0,0,0,.95)}
+.card b{display:block;font-size:21px;line-height:1.2;margin-top:10px}
+.card p{color:var(--mu);font-size:14.5px;margin-top:8px}
+.card .apri{display:inline-flex;gap:8px;margin-top:16px;font-family:JBM,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);transition:color .25s,gap .35s var(--ease)}
+.card:hover .apri{color:var(--tx);gap:14px}
+.card .spia{position:absolute;top:16px;right:16px;width:9px;height:9px;border-radius:50%;background:var(--rec);transform:scale(0);transition:transform .35s var(--ease)}
+.card:hover .spia,.card:focus-visible .spia{transform:scale(1)}
+
+/* piccolo tasto di rimando a un'altra pagina del sito */
+.rimanda{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--ln);background:var(--sf);font-family:JBM,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--mu);transition:border-color .25s,background .25s,color .25s}
+.rimanda span{transition:transform .35s var(--ease)}
+.rimanda:hover,.rimanda:focus-visible{border-color:var(--rec);background:rgba(255,74,46,.1);color:var(--tx)}
+.rimanda:hover span{transform:translateX(4px)}
+.rimando{margin-top:20px;color:var(--mu)}
+
+/* ---------- comparsa discreta allo scorrimento ---------- */
+.js .appare{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0ms)}
+.js .appare.vista{opacity:1;transform:none}
+.js .card.appare.vista:hover{transform:translateY(-6px);transition-delay:0ms}
+
+/* ---------- piede ---------- */
+.piede{border-top:1px solid var(--ln);background:linear-gradient(180deg,rgba(7,10,20,.82),#04050A)}
+.pie{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1.4fr) minmax(0,1fr);gap:30px;padding-top:54px;padding-bottom:42px}
+.pie-marca img{display:block;height:34px;width:auto}
+.pie-marca p{color:var(--mu);font-size:14.5px;margin-top:16px}
+.pie-titolo{font-family:JBM,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--ln)}
+.pie ul{list-style:none}
+.pie ul a{display:inline-block;padding:4px 0;font-size:15px;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(var(--rec),var(--rec)) left bottom/0 1px no-repeat;transition:background-size .35s var(--ease),color .25s}
+.pie ul a[href]:hover,.pie ul a:focus-visible{background-size:100% 1px}
+.pie-pagine a{color:var(--mu)}
+.pie-pagine a:hover,.pie-pagine a[aria-current="page"]{color:var(--tx)}
+.pie-pagine a[aria-current="page"]::after{content:"";display:inline-block;width:6px;height:6px;margin-left:8px;border-radius:50%;background:var(--rec);vertical-align:middle}
+.pie-contatti li{margin-bottom:6px}
+.pie .pie-contatti a{display:inline-flex;align-items:center;gap:13px;background:none}
+.pie-contatti .ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--ln);background:var(--sf);transition:border-color .25s,background .4s,transform .35s var(--ease)}
+.pie-contatti .ico svg{display:block;width:19px;height:19px}
+.pie-contatti .ico svg.in{width:22px;height:22px}
+.pie-contatti a:hover .ico,.pie-contatti a:focus-visible .ico{border-color:var(--rec);transform:translateY(-2px)}
+.pie-contatti .eti{display:block;font-family:JBM,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.pie-contatti .valore{background:linear-gradient(var(--rec),var(--rec)) left bottom/0 1px no-repeat;transition:background-size .35s var(--ease)}
+.pie-contatti a[href]:hover .valore,.pie-contatti a:focus-visible .valore{background-size:100% 1px}
+.pie-sotto{font-family:JBM,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-top:14px}
+.pie-nota{color:var(--mu);font-size:13px;padding-bottom:20px}
+.pie-fondo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--ln);padding-top:20px;padding-bottom:30px;font-size:11px}
+.pie-fondo a{text-decoration:none;transition:color .25s}
+.pie-fondo a:hover{color:var(--tx)}
+.contact{display:inline-flex;margin-top:4px;border:1px solid var(--ln);background:var(--sf);padding:14px 20px;text-decoration:none;font-family:JBM,monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:background .3s,border-color .3s}
+.contact:hover{border-color:#3F5390;background:var(--sf2)}
+.contact.fuoco-el::before,.contact.fuoco-el::after{width:10px;height:10px}
+.contact.fuoco-el::before{top:-8px;left:-8px}.contact.fuoco-el::after{bottom:-8px;right:-8px}
+.contact.fuoco-el:hover::before,.contact.fuoco-el:focus-visible::before{top:-3px;left:-3px;width:14px;height:14px}
+.contact.fuoco-el:hover::after,.contact.fuoco-el:focus-visible::after{bottom:-3px;right:-3px;width:14px;height:14px}
+
+/* il pulsante rosso ("Guarda i lavori →", "Contattami ↓") */
+.contact.vai{gap:12px;border-color:var(--rec);background:rgba(255,74,46,.12)}
+.contact.vai:hover{border-color:var(--rec);background:rgba(255,74,46,.24)}
+.contact.vai span{transition:transform .35s var(--ease)}
+.contact.vai:hover span{transform:translateX(5px)}
+.contact.vai.giu:hover span{transform:translateY(3px)}
+.invito{margin-top:40px}
+
+/* arrivando da "Contatti" o "Contattami" il blocco nel piede si accende un attimo: gli angoli lo mettono a fuoco */
+.pie-contatti{position:relative;scroll-margin-top:96px}
+.pie-contatti::before,.pie-contatti::after{content:"";position:absolute;width:22px;height:22px;border:0 solid var(--tx);opacity:0;pointer-events:none;transition:all .45s var(--ease)}
+.pie-contatti::before{top:-20px;left:-20px;border-width:2px 0 0 2px}
+.pie-contatti::after{bottom:-20px;right:-20px;border-width:0 2px 2px 0}
+.pie-contatti.acceso::before{top:-13px;left:-12px;opacity:1}
+.pie-contatti.acceso::after{bottom:-12px;right:-12px;opacity:1}
+.pie-contatti .pie-titolo{transition:color .4s,border-color .4s}
+.pie-contatti.acceso .pie-titolo{color:var(--tx);border-color:var(--rec)}
+.pie-contatti.acceso .ico{border-color:var(--rec);background:rgba(255,74,46,.16)}
+
+/* finestre medie: il piede su due colonne, cosi' email e tasto del CV non si spezzano */
+@media (min-width:760.02px) and (max-width:999px){
+  .pie{grid-template-columns:1fr 1.2fr;row-gap:36px}
+}
+@media (max-width:760px){
+  .griglia{grid-template-columns:1fr;gap:26px}
+  .hero{padding-top:28px;padding-bottom:48px}
+  .menu a{padding:8px 7px 13px;font-size:10px;letter-spacing:.04em}
+  /* sul telefono "Contatti" sta in alto accanto al logo e il menu delle pagine resta sulla sua riga */
+  .testa-contatti{order:1;top:0;margin-left:auto;padding:6px 10px;font-size:10px;letter-spacing:.04em}
+  .menu{order:2;width:100%;margin-left:0}
+  .pie-contatti{scroll-margin-top:130px}
+  .pie{grid-template-columns:1fr;gap:28px;padding-top:40px;padding-bottom:32px}
+  .pie-pagine ul{display:flex;flex-wrap:wrap;gap:2px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .appare{opacity:1;transform:none}
+}

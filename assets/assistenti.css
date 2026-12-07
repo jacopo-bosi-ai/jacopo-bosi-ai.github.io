@@ -1,0 +1,147 @@
+/* Pagina Assistenti. Variabili, sfondo, schede e piede in base.css; componenti delle sezioni (box, limiti, statistiche, ruoli) in lavori.css. */
+
+/* ---------- finestra: la stessa richiesta, senza e con la skill ---------- */
+.finestra{margin-top:44px;max-width:980px;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(20,28,50,.94),rgba(9,13,26,.96));box-shadow:0 34px 64px -34px rgba(0,0,0,.95)}
+.f-barra{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--ln)}
+.f-barra .dot{margin:0}
+.f-barra .mono{font-size:11px}
+.rivedi{margin-left:auto;padding:6px 12px;font-size:11px}
+.f-richiesta{display:flex;gap:14px;align-items:baseline;padding:16px 18px;border-bottom:1px solid var(--ln)}
+.f-richiesta .mono{flex:none;font-size:11px}
+.f-richiesta p{font-size:17px;line-height:1.4}
+.f-uscite{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr)}
+.f-col{padding:18px 18px 22px}
+.f-col + .f-col{border-left:1px solid var(--ln);background:rgba(30,70,255,.05)}
+.f-col h4{display:flex;align-items:center;gap:9px;margin-bottom:14px;font-family:JBM,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mu)}
+.f-col h4 i{width:8px;height:8px;border-radius:50%;border:1px solid var(--mu)}
+.f-col.con h4{color:var(--tx)}
+.f-col.con h4 i{background:var(--rec);border-color:var(--rec)}
+.f-testo{font-size:15.5px;line-height:1.5;color:var(--mu)}
+.f-riga{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px solid var(--ln);font-size:14.5px;line-height:1.45}
+.f-riga .eti{padding-top:3px;font-family:JBM,monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.esito{margin-top:16px;padding-top:12px;border-top:1px dashed var(--ln);font-size:13.5px;color:var(--mu);transition:opacity .5s}
+.f-col.con .esito{color:var(--tx)}
+.f-pie{margin:0;padding:10px 18px;border-top:1px solid var(--ln)}
+/* mentre si "digita": i caratteri compaiono uno alla volta e il cursore rosso sta sull'ultimo */
+.c.ult{border-right:2px solid var(--rec);margin-right:-2px;animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{border-right-color:transparent}}
+.finestra.anim .c{opacity:0}
+.finestra.anim .c.v{opacity:1}
+.finestra.anim .f-riga:not(.on){opacity:0}
+.finestra.anim .esito{opacity:0}
+.finestra.anim .f-col.fatto .esito{opacity:1}
+.finestra:not(.anim) .rivedi{display:none}
+/* a fine pausa il testo sfuma e la scena riparte da capo */
+.finestra .f-richiesta,.finestra .f-uscite{transition:opacity .4s}
+.finestra.svanisce .f-richiesta,.finestra.svanisce .f-uscite{opacity:0}
+
+/* ---------- libreria per area: una piccola animazione per voce, al passaggio ---------- */
+.aree{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.area{display:flex;flex-direction:column;align-items:stretch;text-align:left;border:1px solid var(--ln);background:var(--sf);padding:12px 12px 14px;transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.area:hover{border-color:var(--mu);transform:translateY(-3px)}
+.area[aria-pressed="true"]{border-color:var(--rec);background:var(--sf2)}
+.vis{display:grid;place-items:center;height:78px;margin-bottom:12px;border-bottom:1px solid var(--ln);overflow:hidden}
+.vis svg{display:block;width:100%;height:100%;overflow:visible}
+.area b{font-size:15px;line-height:1.25}
+.area .n{margin-top:6px;font-family:JBM,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.area .nojs-text{font-size:12.5px}
+.vis .l,.aff-c .l{fill:none;stroke:var(--mu);stroke-width:1.5}
+.vis .r{fill:var(--rec)}
+.vis .t{fill:var(--tx)}
+.vis svg *{transform-box:fill-box;transform-origin:center}
+.roledetail.nuovo{animation:ass-comparsa .35s var(--ease)}
+@keyframes ass-comparsa{from{opacity:0;transform:translateY(8px)}}
+
+/* immagini: il paesaggio si disegna e il sole (il punto rosso) sorge */
+.monte{stroke-dasharray:110}
+.attiva .monte{animation:disegna 4.2s var(--ease) infinite}
+.attiva .sole{animation:sorge 4.2s var(--ease) infinite}
+@keyframes disegna{0%{stroke-dashoffset:110}32%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:110}}
+@keyframes sorge{0%,10%{transform:scale(0)}34%,88%{transform:scale(1)}100%{transform:scale(0)}}
+/* video: un punto passa da un fotogramma all'altro */
+.testina{stroke:var(--tx);stroke-width:1.5}
+.attiva .testina{animation:testina 2.4s linear infinite}
+.attiva .mosso{animation:passa 2.4s linear infinite}
+@keyframes testina{from{transform:translateX(0)}to{transform:translateX(104px)}}
+@keyframes passa{0%{transform:translate(0,0);opacity:0}8%{opacity:1}35%{transform:translate(37px,-8px)}70%{transform:translate(74px,8px);opacity:1}100%{transform:translate(74px,8px);opacity:0}}
+/* 3D: un cubo che gira */
+.scena3{display:block;width:40px;height:40px;perspective:220px}
+.cubo{position:relative;display:block;width:40px;height:40px;transform-style:preserve-3d;transform:rotateX(-24deg) rotateY(38deg)}
+.cubo i{position:absolute;inset:0;border:1.5px solid var(--mu);background:rgba(64,112,255,.07)}
+.cubo i:nth-child(1){transform:translateZ(20px)}
+.cubo i:nth-child(2){transform:rotateY(180deg) translateZ(20px)}
+.cubo i:nth-child(3){transform:rotateY(90deg) translateZ(20px)}
+.cubo i:nth-child(4){transform:rotateY(-90deg) translateZ(20px)}
+.cubo i:nth-child(5){transform:rotateX(90deg) translateZ(20px)}
+.cubo i:nth-child(6){transform:rotateX(-90deg) translateZ(20px);border-color:var(--rec);background:rgba(255,74,46,.16)}
+.attiva .cubo{animation:gira 6s linear infinite}
+@keyframes gira{from{transform:rotateX(-24deg) rotateY(38deg)}to{transform:rotateX(-24deg) rotateY(398deg)}}
+/* audio: equalizzatore */
+.eq{display:flex;align-items:flex-end;gap:5px;height:46px}
+.eq i{display:block;width:5px;height:100%;background:var(--mu);transform:scaleY(var(--h));transform-origin:bottom}
+.eq i:nth-child(4){background:var(--rec)}
+.attiva .eq i{animation:eq calc(.55s + var(--k) * .07s) ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.15)}to{transform:scaleY(1)}}
+/* voce: onde che partono e sottotitoli che si scrivono */
+.arco{stroke-linecap:round}
+.vis .sot{stroke:var(--mu);stroke-width:2.5;stroke-linecap:round;transform-origin:left center}
+.attiva .arco{animation:onda 1.6s ease-out infinite}
+.attiva .a2{animation-delay:.25s}
+.attiva .a3{animation-delay:.5s}
+.attiva .sot{transform-origin:left center;animation:sottotitolo 2.4s steps(12) infinite}
+.attiva .s2{animation-delay:.9s}
+@keyframes onda{0%{opacity:0;transform:translateX(-6px)}30%{opacity:1}100%{opacity:0;transform:translateX(8px)}}
+@keyframes sottotitolo{0%{transform:scaleX(0)}55%,100%{transform:scaleX(1)}}
+/* avatar: ammicca e parla */
+.attiva .occhio{animation:ammicca 2.4s infinite}
+.attiva .bocca{animation:parla .45s ease-in-out infinite alternate}
+.attiva .live{animation:blink 1s ease-in-out infinite}
+@keyframes ammicca{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes parla{from{transform:scaleY(.5)}to{transform:scaleY(3)}}
+/* testi: le righe si scrivono una dopo l'altra */
+.titolo{stroke:var(--tx);stroke-width:3;stroke-linecap:round}
+.vis .riga{stroke:var(--mu);stroke-width:2;stroke-linecap:round;transform-origin:left center}
+.attiva .ri1{animation:scrivi1 3.4s steps(16) infinite}
+.attiva .ri2{animation:scrivi2 3.4s steps(16) infinite}
+.attiva .ri3{animation:scrivi3 3.4s steps(16) infinite}
+.attiva .cur{animation:blink .8s ease-in-out infinite}
+@keyframes scrivi1{0%{transform:scaleX(0)}28%,100%{transform:scaleX(1)}}
+@keyframes scrivi2{0%,28%{transform:scaleX(0)}56%,100%{transform:scaleX(1)}}
+@keyframes scrivi3{0%,56%{transform:scaleX(0)}84%,100%{transform:scaleX(1)}}
+
+/* ---------- affiancamento ---------- */
+.work .frase{max-width:840px;margin-top:28px;padding:26px 30px;font-size:clamp(22px,3.1vw,32px);line-height:1.32;letter-spacing:-.01em}
+.aff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
+.aff-c{border:1px solid var(--ln);background:var(--sf);padding:20px 22px 22px;transition:border-color .3s,transform .35s var(--ease)}
+.aff-c:hover{border-color:#3F5390;transform:translateY(-3px)}
+.aff-c svg{display:block;width:100%;max-width:280px;height:auto;margin-bottom:14px}
+.aff-c b{display:block;font-size:19px}
+.aff-c p{margin-top:6px;color:var(--mu)}
+.aff-c .tr{stroke:#3A4A7A;stroke-width:1.2;stroke-dasharray:3 4}
+.aff-c .et{font-family:JBM,monospace;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;fill:var(--mu)}
+.aff-c .p{fill:var(--rec);opacity:0}
+.aff-c .p.rd{fill:var(--mu)}
+.attiva .dx{animation:verso-dx 3.6s var(--ease) infinite}
+.attiva .sx{animation:verso-sx 3.6s var(--ease) infinite}
+.aff-c.rich.attiva .dx{animation-delay:1.8s}
+@keyframes verso-dx{0%{transform:translateX(0);opacity:0}6%{opacity:1}44%{transform:translateX(108px);opacity:1}52%,100%{transform:translateX(108px);opacity:0}}
+@keyframes verso-sx{0%{transform:translateX(108px);opacity:0}6%{opacity:1}44%{transform:translateX(0);opacity:1}52%,100%{transform:translateX(0);opacity:0}}
+
+/* ---------- ruoli: quattro assistenti ---------- */
+.ass{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+@media (max-width:900px){
+  .aree{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .solo-pc{display:none}
+  .f-uscite{grid-template-columns:1fr}
+  .f-col + .f-col{border-left:0;border-top:1px solid var(--ln)}
+  .f-richiesta{flex-direction:column;gap:6px}
+  .f-riga{grid-template-columns:1fr;gap:1px}
+  .aree{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .aree .area:last-child{grid-column:1/-1}
+  .ass{grid-template-columns:1fr 1fr}
+  .aff{grid-template-columns:1fr}
+  .work .frase{padding:18px 16px}
+}

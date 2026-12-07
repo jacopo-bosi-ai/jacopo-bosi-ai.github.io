@@ -1,0 +1,204 @@
+/* Componenti dei tre lavori (pagina Automazioni). Variabili e sfondo in base.css. */
+section.work{border-top:1px solid var(--ln);padding:64px 0 72px;scroll-margin-top:76px}
+h2{font-size:clamp(28px,4.6vw,46px);line-height:1.08;letter-spacing:-.02em;margin-top:12px}
+.state{display:inline-flex;align-items:center;gap:9px;margin-top:18px;border:1px solid var(--ln);padding:7px 14px;font-size:14px}
+.state i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:34px}
+.box{border:1px solid var(--ln);background:var(--sf);padding:22px}
+.box p{margin-top:10px}
+h3{font-family:JBM,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--mu);margin:44px 0 16px}
+.box h3{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{font-family:JBM,monospace;font-size:12px;border:1px solid var(--ln);padding:5px 10px;color:var(--mu)}
+
+/* flusso */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.btn{border:1px solid var(--ln);padding:10px 16px;font-family:JBM,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:border-color .25s,background .25s}
+.btn:hover,.btn[aria-pressed="true"]{border-color:var(--rec);background:rgba(255,74,46,.12)}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+.steps{list-style:none;position:relative}
+.steps li{position:relative;padding-left:34px}
+.steps li::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:1px;background:var(--ln)}
+.steps li:first-child::before{top:50%}
+.steps li:last-child::before{bottom:50%}
+.steps li::after{content:"";position:absolute;left:5px;top:50%;width:11px;height:11px;margin-top:-6px;border-radius:50%;background:var(--bg);border:1px solid var(--mu);transition:background .25s,border-color .25s,box-shadow .25s}
+.steps li.on::after,.steps li.done::after{background:var(--rec);border-color:var(--rec)}
+.steps li.on::after{box-shadow:0 0 0 5px rgba(255,74,46,.2)}
+.steps li.off{opacity:.32}
+.steps li{padding-top:4px;padding-bottom:4px;transition:opacity .3s}
+.steps button{width:100%;text-align:left;border:1px solid var(--ln);background:var(--sf);padding:12px 14px;transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.steps button:hover{border-color:var(--mu)}
+.steps li.on button{border-color:var(--rec);background:var(--sf2);transform:translateX(4px)}
+.steps button b{display:block;font-size:16px;line-height:1.3}
+.steps button small{display:block;font-family:JBM,monospace;font-size:11px;color:var(--mu);margin-top:2px}
+.detail{position:sticky;top:92px;border:1px solid var(--ln);background:var(--sf);padding:26px;min-height:230px}
+.detail .mono{display:block}
+.detail h4{font-size:24px;line-height:1.2;margin-top:12px}
+.detail p{margin-top:12px;color:var(--tx)}
+.detail.pop{animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* nel flusso, il passaggio che c'e' solo nel caso dubbio */
+.steps li[data-path="doubt"] button{border-style:dashed}
+
+/* struttura in Make: due scenari di base, registro in mezzo, tre estensioni; i passaggi al clic */
+.intro{max-width:660px;margin-bottom:22px}
+.intro .note{margin-top:6px}
+.mk-alto{display:grid;grid-template-columns:minmax(0,1fr) 190px minmax(0,1fr);gap:12px;align-items:stretch}
+.mk-basso{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sc{position:relative;display:flex;flex-direction:column;text-align:left;border:1px solid var(--ln);background:var(--sf);padding:16px;transition:border-color .25s,background .25s}
+.sc b{font-size:17px;line-height:1.25}
+.sc span{color:var(--mu);font-size:13.5px;margin-top:5px}
+.sc .num{font-family:JBM,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:8px}
+.sc .num::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--mu);transition:background .25s,border-color .25s}
+.sc:hover{border-color:var(--mu)}
+.sc[aria-pressed="true"]{border-color:var(--rec);background:var(--sf2)}
+.sc[aria-pressed="true"] .num::before{background:var(--rec);border-color:var(--rec)}
+.mk-alto .sc::after,.mk-basso .sc::before{content:"";position:absolute;left:50%;width:1px;height:18px;background:#4A5E9E}
+.mk-alto .sc::after{top:calc(100% + 1px)}
+.mk-basso .sc::before{bottom:calc(100% + 1px)}
+.ponte{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;font-family:JBM,monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;line-height:1.6;color:var(--mu)}
+.ponte i{display:block;position:relative;width:100%;height:1px;background:var(--mu)}
+.ponte i::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border:solid var(--mu);border-width:1px 1px 0 0;transform:rotate(45deg)}
+.registro{margin:18px 0;border:1px solid #3F5390;background:rgba(30,70,255,.16);padding:13px 16px;text-align:center}
+.registro b{display:block;font-size:16px}
+.registro span{display:block;color:var(--mu);font-size:13.5px;margin-top:2px}
+.pannelli{margin-top:18px;border:1px solid var(--ln);border-top:2px solid var(--rec);background:var(--sf);padding:2px 20px 8px}
+.pannello h4{font-size:19px;padding:14px 0 10px}
+.pannello ul{list-style:none}
+.pannello li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:4px 14px;border-top:1px solid var(--ln);padding:10px 0;font-size:14.5px}
+.pannello li i{font-style:normal;font-family:JBM,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);padding-top:3px}
+.pannello li.umano i{color:var(--rec)}
+.js .pannello{display:none}
+.js .pannello.on{display:block;animation:pop .35s var(--ease)}
+html:not(.js) .pannello + .pannello{margin-top:10px}
+
+/* documenti prodotti */
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.doc{display:flex;flex-direction:column;text-decoration:none;border:1px solid var(--ln);background:var(--sf);transition:border-color .3s}
+.doc:hover{border-color:#3F5390}
+.doc .foglio{display:block;aspect-ratio:4/3;overflow:hidden;background:#fff}
+.doc img{display:block;width:100%;height:auto;transition:transform .9s var(--ease)}
+.doc:hover img,.doc:focus-visible img{transform:translateY(-12%)}
+.doc .testo{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.doc b{font-size:19px;line-height:1.25;margin-top:8px}
+.doc .d{color:var(--mu);font-size:14.5px;margin-top:6px}
+.doc .apri{margin-top:auto;padding-top:16px;font-family:JBM,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);transition:color .25s}
+.doc:hover .apri{color:var(--tx)}
+
+/* video dell'app */
+.video video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:1px solid var(--ln);background:#000}
+/* video in loop: solo il filmato nel suo riquadro, niente player (se il browser non lo fa partire tornano i comandi) */
+.video video.senza-comandi{pointer-events:none}
+
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.limits div{border-left:2px solid var(--rec);background:var(--sf);padding:14px 16px;transition:background .25s,transform .3s var(--ease)}
+.limits div:hover{background:var(--sf2);transform:translateY(-3px)}
+.limits b{display:block}
+.limits span{display:block;color:var(--mu);font-size:14px;margin-top:4px}
+
+/* dimostrazione inventario */
+.demo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:start}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;border:1px solid var(--ln);background:var(--sf);padding:14px 16px;transition:border-color .3s}
+.item.low{border-color:var(--rec)}
+.item.edge{border-color:var(--warn)}
+.item b{font-size:16px}
+.item .st{font-family:JBM,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ok)}
+.item.edge .st{color:var(--warn)}
+.item.low .st{color:var(--rec)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:40px;height:40px;border:1px solid var(--ln);font-size:20px;line-height:1;transition:border-color .2s,background .2s}
+.qty button:hover{border-color:var(--rec);background:rgba(255,74,46,.12)}
+.qty output{min-width:30px;text-align:center;font-family:JBM,monospace;font-size:18px}
+.bar{grid-column:1/-1;position:relative;height:6px;background:var(--sf2)}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);transition:width .4s var(--ease),background .3s}
+.item.edge .bar i{background:var(--warn)}
+.item.low .bar i{background:var(--rec)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--tx)}
+.order{position:sticky;top:92px;border:1px solid var(--ln);background:var(--sf);padding:22px}
+.order ul{list-style:none;margin-top:14px;display:grid;gap:10px}
+.order li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ln);padding-bottom:8px;animation:pop .35s var(--ease)}
+.order li em{font-style:normal;font-family:JBM,monospace;color:var(--rec);white-space:nowrap}
+.order .empty{display:block;color:var(--mu)}
+.note{color:var(--mu);font-size:13px;margin-top:14px}
+
+/* team di agenti */
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.roles button{text-align:left;border:1px solid var(--ln);background:var(--sf);padding:14px;min-height:76px;transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.roles button::before{content:"";display:block;width:8px;height:8px;border-radius:50%;border:1px solid var(--mu);margin-bottom:10px;transition:background .25s,border-color .25s}
+.roles button:hover{border-color:var(--mu);transform:translateY(-3px)}
+.roles button[aria-pressed="true"]{border-color:var(--rec);background:var(--sf2)}
+.roles button[aria-pressed="true"]::before{background:var(--rec);border-color:var(--rec)}
+.roles b{display:block;font-size:15px;line-height:1.3}
+.roles .eng{display:block;font-family:JBM,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-top:8px}
+.roles button.writes{border-color:var(--tx)}
+.roles button.writes .eng{color:var(--tx)}
+.roledetail{margin-top:14px;border-left:2px solid var(--rec);background:var(--sf);padding:14px 16px;min-height:54px}
+.cycle{list-style:none;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.cycle button{width:100%;height:100%;text-align:center;border:1px solid var(--ln);background:var(--sf);padding:12px 4px;transition:border-color .25s,background .25s,transform .3s var(--ease)}
+.cycle button i{display:block;font-style:normal;font-family:JBM,monospace;font-size:11px;color:var(--mu)}
+.cycle button b{display:block;font-size:12px;margin-top:6px;line-height:1.25}
+.cycle .human button{border-color:var(--rec);border-style:dashed}
+.cycle li.done button{background:var(--sf2);border-color:var(--mu)}
+.cycle li.on button{border-color:var(--rec);border-style:solid;background:rgba(255,74,46,.16);transform:translateY(-4px)}
+.cycle .nojs-text{font-size:11px}
+.levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lv{border:1px solid var(--ln);border-top:3px solid var(--c);background:var(--sf);padding:18px;transition:transform .35s var(--ease),background .25s,opacity .25s}
+.lv b{display:block;font-size:18px;color:var(--c)}
+.lv span{display:block;margin-top:8px;font-size:14px}
+.levels.picked .lv{opacity:.35}
+.levels.picked .lv.hit{opacity:1;background:var(--sf2);transform:translateY(-4px)}
+.chips{margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.stats div{border:1px solid var(--ln);background:var(--sf);padding:20px;transition:border-color .25s,transform .35s var(--ease)}
+.stats div:hover{border-color:var(--rec);transform:translateY(-3px)}
+.stats b{display:block;font-size:42px;line-height:1;letter-spacing:-.02em}
+.stats span{display:block;margin-top:10px;color:var(--mu);font-size:14px}
+.stats .words{display:flex;align-items:center}
+.stats .words p{font-size:22px;line-height:1.3}
+.usage{display:flex;height:16px;margin-top:22px;gap:3px}
+.usage i{display:block;transition:transform .25s}
+.usage i:hover{transform:scaleY(1.5)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14px}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--c)}
+.limits + .tags{margin-top:30px}
+
+@media (max-width:760px){
+  .two,.flow,.demo{grid-template-columns:1fr}
+  .detail{position:sticky;top:auto;bottom:10px;min-height:0;padding:18px;order:2;box-shadow:0 -12px 28px rgba(0,0,0,.55);background:var(--sf2)}
+  .detail h4{font-size:19px}
+  .detail p{font-size:14px;margin-top:8px}
+  .order{position:relative;top:auto}
+  .roles{grid-template-columns:1fr 1fr}
+  .roles button{min-height:0;padding:12px}
+  .roles b{font-size:14px}
+  .roledetail{position:sticky;bottom:10px;background:var(--sf2);box-shadow:0 -12px 28px rgba(0,0,0,.55);font-size:14px}
+  .cycle{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .levels{grid-template-columns:1fr;gap:8px}
+  .lv{padding:12px 14px}
+  .chips .btn{flex:1 1 calc(50% - 5px);padding:8px 6px;font-size:10px;letter-spacing:.03em}
+  /* schema in colonna: il dettaglio si apre sotto lo scenario toccato */
+  .mk-alto,.mk-basso{grid-template-columns:1fr;gap:10px}
+  .mk-alto .sc::after,.mk-basso .sc::before{display:none}
+  .sc{padding:14px}
+  .sc .num{padding-top:10px}
+  .ponte{gap:0;padding:2px 0}
+  .ponte span br{display:none}
+  .ponte i{width:1px;height:16px;margin-top:6px}
+  .ponte i::after{right:auto;left:-4px;top:auto;bottom:0;transform:rotate(135deg)}
+  .registro{margin:10px 0}
+  .pannelli{margin-top:0;padding:0 14px 6px}
+  .pannello li{grid-template-columns:1fr}
+  .docs{grid-template-columns:1fr}
+}
+
+/* senza JavaScript restano leggibili tutti i passaggi */
+.nojs-text{display:block;font-size:14px;color:var(--mu);margin-top:6px}
+.js .nojs-text{display:none}
+.js-only{display:none}
+.js .js-only{display:block}
+.js .controls.js-only{display:flex}
+.js .demo.js-only{display:grid}
+html:not(.js) .flow{grid-template-columns:1fr}
+html:not(.js) .detail{display:none}
