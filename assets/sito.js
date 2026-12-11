@@ -8,6 +8,16 @@
   tutti('.posta').forEach(function(a){var v=a.dataset.u+'@'+a.dataset.d;scrivi(a,'mailto:'+v,v)});
   tutti('.telefono').forEach(function(a){var p=a.dataset.n.split('|');scrivi(a,'tel:+'+p.join(''),'+'+p.join(' '))});
 
+  /* pulsante della lingua: la scelta fatta a mano si ricorda e vale piu' della lingua del dispositivo */
+  tutti('.lingue').forEach(function(m){
+    m.addEventListener('click',function(e){
+      var a=e.target.closest('a[data-lingua]');
+      if(a){try{localStorage.setItem('lingua',a.dataset.lingua)}catch(_){}}
+    });
+    document.addEventListener('click',function(e){if(!m.contains(e.target))m.open=false});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')m.open=false});
+  });
+
   /* comparsa discreta allo scorrimento: nei lavori e nelle sezioni della home, ogni blocco diretto */
   tutti('.work>.wrap>*,.parte>.wrap>*').forEach(function(el){el.classList.add('appare')});
   var occhio='IntersectionObserver' in window?new IntersectionObserver(function(voci){

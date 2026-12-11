@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jacopo Bosi · Assistants et adoption de l'IA</title>
+<meta name="description" content="Des skills pour Claude et des assistants pour les équipes d&#x27;une entreprise, conçus pour une tâche précise et comparés au modèle sans skill. En plus, l&#x27;accompagnement des collègues quand un nouvel outil arrive.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Jacopo Bosi">
+<meta property="og:url" content="https://jacopo-bosi-ai.github.io/fr/assistenti/">
+<meta property="og:title" content="Jacopo Bosi · Assistants et adoption de l&#x27;IA">
+<meta property="og:description" content="Des skills pour Claude et des assistants pour les équipes d&#x27;une entreprise, conçus pour une tâche précise et comparés au modèle sans skill. En plus, l&#x27;accompagnement des collègues quand un nouvel outil arrive.">
+<meta property="og:image" content="https://jacopo-bosi-ai.github.io/assets/anteprima-assistenti.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jacopo Bosi · Assistants et adoption de l&#x27;IA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="it" href="https://jacopo-bosi-ai.github.io/assistenti/">
+<link rel="alternate" hreflang="en" href="https://jacopo-bosi-ai.github.io/en/assistenti/">
+<link rel="alternate" hreflang="es" href="https://jacopo-bosi-ai.github.io/es/assistenti/">
+<link rel="alternate" hreflang="fr" href="https://jacopo-bosi-ai.github.io/fr/assistenti/">
+<link rel="alternate" hreflang="de" href="https://jacopo-bosi-ai.github.io/de/assistenti/">
+<link rel="alternate" hreflang="x-default" href="https://jacopo-bosi-ai.github.io/en/assistenti/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="preload" href="../../assets/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/lavori.css">
+<link rel="stylesheet" href="../../assets/assistenti.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="inizio">
+<div id="bg" aria-hidden="true"><i class="base"></i><i class="lume" id="lume"></i><i class="grana"></i><i class="vignetta"></i></div>
+
+<header class="testata">
+  <div class="wrap">
+    <a class="logo" href="../../fr/"><img src="../../assets/logo.svg" width="157" height="34" alt="Jacopo Bosi"></a>
+    <nav class="menu" aria-label="Pages">
+      <a href="../../fr/">Accueil</a>
+      <a href="../../fr/automazioni/">Automatisations</a>
+      <a href="../../fr/assistenti/" aria-current="page">Assistants<i class="rec" aria-hidden="true"></i></a>
+      <a href="../../fr/contenuti/">Contenus</a>
+    </nav>
+    <a class="testa-contatti" href="#contatti">Contact</a>
+    <details class="lingue"><summary aria-label="Langue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.5 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3z"/></svg><span>FR</span></summary><ul><li><a href="../../assistenti/" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="../../en/assistenti/" lang="en" hreflang="en" data-lingua="en">English</a></li><li><a href="../../es/assistenti/" lang="es" hreflang="es" data-lingua="es">Español</a></li><li><a href="../../fr/assistenti/" lang="fr" hreflang="fr" data-lingua="fr" aria-current="true">Français</a></li><li><a href="../../de/assistenti/" lang="de" hreflang="de" data-lingua="de">Deutsch</a></li></ul></details>
+  </div>
+</header>
+
+<main>
+<div class="hero wrap">
+  <p class="mono appare"><span class="dot"></span>Jacopo Bosi · Assistants et adoption de l'IA</p>
+  <h1 class="appare" style="--d:70ms">Des assistants qui connaissent<br class="solo-pc"> leur métier<em>.</em></h1>
+  <p class="lead appare" style="--d:140ms">Des skills pour Claude et des assistants pour les équipes d'une entreprise, conçus pour une tâche précise et comparés au modèle sans skill. En plus, l'accompagnement des collègues quand un nouvel outil arrive.</p>
+
+  <!-- la stessa richiesta, scritta senza e con la skill: il testo compare man mano, come se lo si digitasse -->
+  <div class="finestra fuoco-el appare" style="--d:210ms" id="finestra">
+    <div class="f-barra"><span class="dot"></span><span class="mono">Nouvelle demande</span><button class="btn rivedi" type="button">↻ Revoir</button></div>
+    <div class="f-richiesta"><span class="mono">Demande</span><p class="tipo" data-pista="0">Écris-moi un prompt pour une vidéo d'une tasse de café.</p></div>
+    <div class="f-uscite">
+      <div class="f-col senza">
+        <h4><i></i>Sans la skill</h4>
+        <p class="f-testo tipo" data-pista="1">Une vidéo cinématographique d'une tasse de café fumante sur une table en bois, lumière chaude, haute qualité, 4K.</p>
+        <p class="esito">Une ligne : le modèle décide du reste.</p>
+      </div>
+      <div class="f-col con">
+        <h4><i></i>Avec la skill vidéo</h4>
+        <div class="f-riga"><span class="eti tipo" data-pista="2">Scène</span><span class="tipo" data-pista="2">Tasse en céramique blanche sur une table en noyer ; café tout juste versé, fine vapeur. Le matin, fenêtre à gauche.</span></div>
+        <div class="f-riga"><span class="eti tipo" data-pista="2">Lumière</span><span class="tipo" data-pista="2">Naturelle et latérale, douce ; longues ombres chaudes sur le bois.</span></div>
+        <div class="f-riga"><span class="eti tipo" data-pista="2">Caméra</span><span class="tipo" data-pista="2">Approche lente, puis légère montée vers la vapeur. Un seul mouvement continu.</span></div>
+        <div class="f-riga"><span class="eti tipo" data-pista="2">Format</span><span class="tipo" data-pista="2">10 secondes · 16:9 · rythme lent.</span></div>
+        <div class="f-riga"><span class="eti tipo" data-pista="2">Son</span><span class="tipo" data-pista="2">Ambiance de cuisine, une petite cuillère contre la tasse.</span></div>
+        <div class="f-riga"><span class="eti tipo" data-pista="2">À éviter</span><span class="tipo" data-pista="2">Textes et logos, mains déformées, vapeur irréaliste, coupes brusques.</span></div>
+        <p class="esito">Chaque choix est écrit : on corrige un point à la fois.</p>
+      </div>
+    </div>
+    <p class="f-pie note">Exemple illustratif : la même demande, avec et sans la skill.</p>
+  </div>
+
+  <nav class="griglia" aria-label="Sections de cette page">
+    <a class="card fuoco-el appare" style="--d:0ms" href="#reparti"><span class="spia"></span><span class="mono">01 · Assistants</span><b>Des assistants pour les services</b><p>Étude de marché, stratégie, SEO et AIO, e-mails et textes : déjà formés à un métier.</p><span class="apri">Voir <span>↓</span></span></a>
+    <a class="card fuoco-el appare" style="--d:90ms" href="#skill"><span class="spia"></span><span class="mono">02 · Skills pour Claude</span><b>Une bibliothèque de 15 skills</b><p>Outil par outil, comparées au modèle sans skill.</p><span class="apri">Voir <span>↓</span></span></a>
+    <a class="card fuoco-el appare" style="--d:180ms" href="#affiancamento"><span class="spia"></span><span class="mono">03 · Avec les collègues</span><b>Accompagnement</b><p>En tête-à-tête, à la demande et pour chaque nouvel outil.</p><span class="apri">Voir <span>↓</span></span></a>
+  </nav>
+</div>
+
+<!-- ==================== 01 ==================== -->
+<section class="work" id="reparti">
+ <div class="wrap">
+  <p class="mono">01 · Assistants</p>
+  <h2>Des assistants pour les services</h2>
+  <p class="state"><i></i>Remis aux collègues · juillet 2026</p>
+
+  <div class="two">
+    <div class="box fuoco-el quieto"><h3>Le problème</h3><p>Les collègues des autres services ne sont pas techniciens et n'ont pas le temps d'apprendre à écrire des instructions pour l'IA.</p></div>
+    <div class="box fuoco-el quieto"><h3>La solution</h3><p>Des assistants déjà formés à un métier : on les ouvre, on écrit sa demande, et les règles, la méthode et le format de réponse sont déjà là. Réalisés sous forme de GPT personnalisés et de skills pour Claude.</p></div>
+  </div>
+
+  <h3>Quatre assistants</h3>
+  <div class="roles ass" id="ass">
+    <button type="button" aria-pressed="true" data-d="Rassemble les concurrents, le public, les tendances et la présence en ligne d'une activité et les résume en une fiche."><b>Étude de marché</b><span class="eng">GPT et skill</span><span class="nojs-text">Concurrents, public, tendances et présence en ligne, résumés en une fiche.</span></button>
+    <button type="button" aria-pressed="false" data-d="Part de la fiche de marché et construit le ton de voix, la proposition de valeur, le plan de contenus et le parcours pour obtenir des contacts."><b>Stratégie de marketing digital</b><span class="eng">GPT et skill</span><span class="nojs-text">De la fiche de marché au ton de voix, au plan de contenus et à l'acquisition de contacts.</span></button>
+    <button type="button" aria-pressed="false" data-d="Rédige et optimise des pages pour que les moteurs de recherche les trouvent et que les réponses des IA les citent : des mots-clés à la vérification technique."><b>SEO et AIO</b><span class="eng">GPT et skill</span><span class="nojs-text">Des pages que les moteurs de recherche trouvent et que les IA citent.</span></button>
+    <button type="button" aria-pressed="false" data-d="Un calendrier de textes et les e-mails pour les entreprises et les particuliers, dans le ton de la marque."><b>E-mails et textes pour une marque</b><span class="eng">Skill</span><span class="nojs-text">Calendrier de textes, e-mails pour entreprises et particuliers.</span></button>
+  </div>
+  <p class="roledetail js-only" id="ass-dett" aria-live="polite">Rassemble les concurrents, le public, les tendances et la présence en ligne d'une activité et les résume en une fiche.</p>
+
+  <h3>Choix</h3>
+  <div class="limits">
+    <div><b>Pensés pour les non-techniciens</b><span>On les utilise en écrivant une demande, sans avoir à apprendre à écrire des instructions.</span></div>
+    <div><b>Le dernier mot à une personne</b><span>L'assistant propose ; la personne qui travaille vérifie et décide.</span></div>
+    <div><b>Une seule version active</b><span>Quand j'en refais un de zéro, je retire le précédent.</span></div>
+  </div>
+  <div class="tags"><span>Claude</span><span>Skill</span><span>GPT personnalisés</span></div>
+ </div>
+</section>
+
+<!-- ==================== 02 ==================== -->
+<section class="work" id="skill">
+ <div class="wrap">
+  <p class="mono">02 · Skills pour Claude</p>
+  <h2>Une bibliothèque de 15 skills</h2>
+  <p class="state"><i></i>Bibliothèque personnelle · actives sur mon compte</p>
+
+  <div class="two">
+    <div class="box fuoco-el quieto"><h3>Le problème</h3><p>Un modèle généraliste sait un peu de tout, mais ne connaît pas les contraintes de chaque outil : ce qu'il accepte, dans quelle langue il veut la demande, ce que la loi oblige à déclarer.</p></div>
+    <div class="box fuoco-el quieto"><h3>La solution</h3><p>Une skill est un ensemble d'instructions et de documents que Claude ouvre quand il en a besoin. J'en ai écrit 15, une par outil ou par métier, à partir de sources recherchées et non de la mémoire du modèle.</p></div>
+  </div>
+
+  <h3>La bibliothèque, par domaine</h3>
+  <div class="aree" id="aree">
+    <button type="button" class="area" data-anima aria-pressed="true" data-d="Nano Banana, Seedream, GPT Image et compositing : la demande écrite comme chaque modèle l'attend, de la référence au résultat.">
+      <span class="vis"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="l" x="20" y="8" width="80" height="56"/><circle class="r sole" cx="44" cy="27" r="6"/><polyline class="l monte" points="20,54 46,36 62,47 78,30 100,52"/></svg></span>
+      <b>Images</b><span class="n">4 skills</span><span class="nojs-text">Nano Banana, Seedream, GPT Image, compositing.</span>
+    </button>
+    <button type="button" class="area" data-anima aria-pressed="false" data-d="Kling et Seedance : cadrages, mouvements de caméra et rythme, dans le format que chaque outil comprend le mieux.">
+      <span class="vis"><svg viewBox="0 0 120 72" aria-hidden="true"><rect class="l" x="8" y="18" width="30" height="36"/><rect class="l" x="45" y="18" width="30" height="36"/><rect class="l" x="82" y="18" width="30" height="36"/><line class="testina" x1="8" y1="10" x2="8" y2="62"/><circle class="r mosso" cx="23" cy="36" r="5"/></svg></span>
+      <b>Vidéo</b><span class="n">2 skills</span><span class="nojs-text">Kling et Seedance.</span>
+    </button>
+    <button type="button" class="area" data-anima aria-pressed="false" data-d="Objets, scènes et panoramas à 360° à partir d'un texte ou d'une image.">
+      <span class="vis"><span class="scena3" aria-hidden="true"><span class="cubo"><i></i><i></i><i></i><i></i><i></i><i></i></span></span></span>
+      <b>3D</b><span class="n">1 skill</span><span class="nojs-text">Objets, scènes et panoramas à 360°.</span>
+    </button>
+    <button type="button" class="area" data-anima aria-pressed="false" data-d="Musiques et effets sonores, du genre à la structure du morceau.">
+      <span class="vis"><span class="eq" aria-hidden="true"><i style="--h:.5;--k:1"></i><i style="--h:.8;--k:2"></i><i style="--h:.4;--k:3"></i><i style="--h:1;--k:4"></i><i style="--h:.65;--k:5"></i><i style="--h:.85;--k:6"></i><i style="--h:.45;--k:7"></i></span></span>
+      <b>Audio</b><span class="n">1 skill</span><span class="nojs-text">Musiques et effets sonores.</span>
+    </button>
+    <button type="button" class="area" data-anima aria-pressed="false" data-d="Voix off et agents téléphoniques : quoi dire, comment le dire et les obligations à respecter.">
+      <span class="vis"><svg viewBox="0 0 120 72" aria-hidden="true"><circle class="r" cx="30" cy="30" r="6"/><path class="l arco a1" d="M42 22q8 8 0 16"/><path class="l arco a2" d="M52 15q13 15 0 30"/><path class="l arco a3" d="M62 8q18 22 0 44"/><line class="sot s1" x1="22" y1="58" x2="96" y2="58"/><line class="sot s2" x1="22" y1="66" x2="64" y2="66"/></svg></span>
+      <b>Voix</b><span class="n">2 skills</span><span class="nojs-text">Voix off et agents téléphoniques.</span>
+    </button>
+    <button type="button" class="area" data-anima aria-pressed="false" data-d="Des avatars qui répondent en direct : la personnalité, les limites et les connaissances à leur donner.">
+      <span class="vis"><svg viewBox="0 0 120 72" aria-hidden="true"><circle class="l" cx="60" cy="38" r="26"/><circle class="t occhio" cx="50" cy="33" r="3"/><circle class="t occhio" cx="70" cy="33" r="3"/><ellipse class="t bocca" cx="60" cy="49" rx="8" ry="2"/><circle class="r live" cx="98" cy="16" r="3"/></svg></span>
+      <b>Avatar</b><span class="n">1 skill</span><span class="nojs-text">Avatars interactifs.</span>
+    </button>
+    <button type="button" class="area" data-anima aria-pressed="false" data-d="SEO et AIO, stratégie, étude de marché et rédaction publicitaire.">
+      <span class="vis"><svg viewBox="0 0 120 72" aria-hidden="true"><line class="titolo" x1="22" y1="15" x2="62" y2="15"/><line class="riga ri1" x1="22" y1="29" x2="98" y2="29"/><line class="riga ri2" x1="22" y1="41" x2="90" y2="41"/><line class="riga ri3" x1="22" y1="53" x2="72" y2="53"/><rect class="r cur" x="76" y="48" width="3" height="10"/></svg></span>
+      <b>Marketing et textes</b><span class="n">4 skills</span><span class="nojs-text">SEO et AIO, stratégie, étude de marché, copywriting.</span>
+    </button>
+  </div>
+  <p class="roledetail js-only" id="aree-dett" aria-live="polite">Nano Banana, Seedream, GPT Image et compositing : la demande écrite comme chaque modèle l'attend, de la référence au résultat.</p>
+
+  <p class="rimando"><a class="rimanda" href="../../fr/contenuti/#settori">Voir les réalisations nées de ces skills <span aria-hidden="true">→</span></a></p>
+
+  <h3>Mises à l'épreuve</h3>
+  <div class="stats">
+    <div><b id="conta" data-n="10">10</b><span>skills comparées au modèle sans skill, sur les mêmes demandes</span></div>
+    <div class="words"><p>Dans aucune comparaison le modèle sans skill n'a fait mieux.</p></div>
+  </div>
+  <p class="note">Tests internes, sur des demandes que j'ai choisies.</p>
+
+  <h3>Choix</h3>
+  <div class="limits">
+    <div><b>Une par métier</b><span>Chaque skill couvre un outil ou un métier et ne s'active que lorsque c'est utile.</span></div>
+    <div><b>Sources indiquées</b><span>Quand une skill s'appuie sur des connaissances externes, je pars de sources recherchées et je les cite.</span></div>
+    <div><b>Si je ne trouve pas, je le dis</b><span>Je n'écris pas qu'une chose n'existe pas avant de l'avoir vraiment cherchée.</span></div>
+  </div>
+  <div class="tags"><span>Claude</span><span>Skill</span><span>GPT personnalisés</span><span>Recherche avec sources</span></div>
+  <p class="invito"><a class="contact fuoco-el vai giu" href="#contatti">Contactez-moi <span aria-hidden="true">↓</span></a></p>
+ </div>
+</section>
+
+<!-- ==================== 03 ==================== -->
+<section class="work" id="affiancamento">
+ <div class="wrap">
+  <p class="mono">03 · Avec les collègues</p>
+  <h2>Accompagnement</h2>
+  <p class="frase fuoco-el">Accompagnement individuel des collègues, à la demande et à l'arrivée de nouveaux outils.</p>
+
+  <div class="aff">
+    <div class="aff-c rich" data-anima>
+      <svg viewBox="0 0 220 64" aria-hidden="true"><g class="l"><circle cx="28" cy="20" r="8"/><path d="M12 50a16 16 0 0 1 32 0"/><circle cx="192" cy="20" r="8"/><path d="M176 50a16 16 0 0 1 32 0"/></g><line class="tr" x1="56" y1="30" x2="164" y2="30"/><text class="et" x="28" y="62" text-anchor="middle">moi</text><text class="et" x="192" y="62" text-anchor="middle">collègue</text><circle class="p rd sx" cx="56" cy="30" r="4"/><circle class="p dx" cx="56" cy="30" r="4"/></svg>
+      <b>À la demande</b>
+      <p>Quand quelqu'un avait un doute, il venait à mon poste : j'expliquais simplement, une personne à la fois.</p>
+    </div>
+    <div class="aff-c" data-anima>
+      <svg viewBox="0 0 220 64" aria-hidden="true"><g class="l"><circle cx="28" cy="20" r="8"/><path d="M12 50a16 16 0 0 1 32 0"/><circle cx="192" cy="20" r="8"/><path d="M176 50a16 16 0 0 1 32 0"/></g><line class="tr" x1="56" y1="30" x2="164" y2="30"/><text class="et" x="28" y="62" text-anchor="middle">moi</text><text class="et" x="192" y="62" text-anchor="middle">collègue</text><circle class="p dx" cx="56" cy="30" r="4"/></svg>
+      <b>Avec un nouvel outil</b>
+      <p>Quand je livrais un nouvel outil, j'allais moi-même le montrer à mon collègue.</p>
+    </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="piede">
+  <div class="wrap">
+    <div class="pie">
+      <div class="pie-marca">
+        <a href="../../fr/"><img src="../../assets/logo.svg" width="157" height="34" alt="Jacopo Bosi, retour à l'accueil"></a>
+        <p>AI Specialist<br>Région de Rome, Italie</p>
+      </div>
+      <nav class="pie-pagine" aria-label="Pages, en bas">
+        <p class="pie-titolo">Pages</p>
+        <ul>
+          <li><a href="../../fr/">Accueil</a></li>
+          <li><a href="../../fr/automazioni/">Automatisations</a></li>
+          <li><a href="../../fr/assistenti/" aria-current="page">Assistants</a></li>
+          <li><a href="../../fr/contenuti/">Contenus</a></li>
+        </ul>
+      </nav>
+      <div class="pie-contatti" id="contatti">
+        <p class="pie-titolo">Contact</p>
+        <ul>
+          <li><a class="posta" data-u="jacopo.b.dm" data-d="gmail.com"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/></svg></i><span><span class="eti">Email</span><span class="valore">jacopo.b.dm (arobase) gmail.com</span></span></a></li>
+          <li><a class="telefono" data-n="39|349|009|6108"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><span><span class="eti">Téléphone</span><span class="valore">dans le CV</span></span></a></li>
+          <li><a href="https://www.linkedin.com/in/jacopo-bosi-ai/" rel="noopener"><i class="ico" aria-hidden="true"><svg class="in" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="#fff"/><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></i><span><span class="eti">LinkedIn</span><span class="valore">in/jacopo-bosi-ai</span></span></a></li>
+        </ul>
+      </div>
+      <div class="pie-cv">
+        <p class="pie-titolo">CV</p>
+        <a class="contact fuoco-el" href="../../assets/CV-Jacopo-Bosi-completo-EN.pdf" download="CV-Jacopo-Bosi-completo-EN.pdf">Télécharger mon CV&nbsp;↓</a>
+        <p class="pie-sotto">La version complète, en anglais</p>
+      </div>
+    </div>
+    <div class="pie-fondo mono"><span><span class="dot"></span>© 2026 Jacopo Bosi</span><a href="#inizio">Retour en haut ↑</a></div>
+  </div>
+</footer>
+
+<script src="../../assets/assistenti.js"></script>
+<script src="../../assets/sito.js"></script>
+</body>
+</html>

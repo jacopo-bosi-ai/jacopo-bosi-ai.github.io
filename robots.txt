@@ -1,2 +1,3 @@
 User-agent: *
+Disallow: /assets/CV-Jacopo-Bosi-completo-EN.pdf
 Disallow: /assets/CV-Jacopo-Bosi-completo.pdf

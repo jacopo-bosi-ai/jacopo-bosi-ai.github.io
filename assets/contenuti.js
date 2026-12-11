@@ -45,7 +45,7 @@
   var guida=document.getElementById('guida');
   if(guida){
     var bt=tutti('#g-passi button',guida),imgs=tutti('.g-img',guida),seq=guida.querySelector('.g-seq'),fot=tutti('.g-seq img',guida),tag=document.getElementById('g-tag');
-    var nomi=['Previz 3D','Mappa di profondità','Video'],attesa=[3600,3600,7000];
+    var nomi={en:['3D previs','Depth map','Video'],es:['Previz 3D','Mapa de profundidad','Vídeo'],fr:['Prévis 3D','Carte de profondeur','Vidéo'],de:['3D-Previs','Tiefenkarte','Video']}[document.documentElement.lang]||['Previz 3D','Mappa di profondità','Video'],attesa=[3600,3600,7000];
     var corrente=0,f=0,visibile=false,toccata=false,timer=0;
     var vai=function(i){
       corrente=i;

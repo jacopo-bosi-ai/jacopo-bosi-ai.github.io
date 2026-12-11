@@ -59,20 +59,25 @@
   }
 
   /* ---- dimostrazione inventario (dati inventati) ---- */
+  /* testi della dimostrazione nelle altre lingue: la chiave e' l'italiano */
+  var altre={en:{'Carta fotografica A3':'A3 photo paper','Inchiostro ciano':'Cyan ink','Pellicola adesiva':'Adhesive film','Pannelli rigidi 70×100':'Rigid panels 70×100',
+    'risme':'reams','cartucce':'cartridges','rotoli':'rolls','pezzi':'pieces','Esaurito':'Out of stock','Sotto scorta':'Low stock','In esaurimento':'Running low',
+    'Togli uno: ':'Remove one: ','Aggiungi uno: ':'Add one: ',' · minimo ':' · minimum ','Niente da ordinare.':'Nothing to order.'},es:{'Carta fotografica A3':'Papel fotográfico A3','Inchiostro ciano':'Tinta cian','Pellicola adesiva':'Película adhesiva','Pannelli rigidi 70×100':'Paneles rígidos 70×100','risme':'resmas','cartucce':'cartuchos','rotoli':'rollos','pezzi':'unidades','Esaurito':'Agotado','Sotto scorta':'Bajo mínimo','In esaurimento':'Quedan pocos','Togli uno: ':'Quitar uno: ','Aggiungi uno: ':'Añadir uno: ',' · minimo ':' · mínimo ','Niente da ordinare.':'Nada que pedir.'},fr:{'Carta fotografica A3':'Papier photo A3','Inchiostro ciano':'Encre cyan','Pellicola adesiva':'Film adhésif','Pannelli rigidi 70×100':'Panneaux rigides 70×100','risme':'rames','cartucce':'cartouches','rotoli':'rouleaux','pezzi':'pièces','Esaurito':'Épuisé','Sotto scorta':'Stock bas','In esaurimento':'Bientôt épuisé','Togli uno: ':'Retirer un : ','Aggiungi uno: ':'Ajouter un : ',' · minimo ':' · minimum ','Niente da ordinare.':'Rien à commander.'},de:{'Carta fotografica A3':'Fotopapier A3','Inchiostro ciano':'Cyan-Tinte','Pellicola adesiva':'Klebefolie','Pannelli rigidi 70×100':'Hartschaumplatten 70×100','risme':'Packungen','cartucce':'Patronen','rotoli':'Rollen','pezzi':'Stück','Esaurito':'Aufgebraucht','Sotto scorta':'Unter Mindestbestand','In esaurimento':'Wird knapp','Togli uno: ':'Eins entfernen: ','Aggiungi uno: ':'Eins hinzufügen: ',' · minimo ':' · Minimum ','Niente da ordinare.':'Nichts zu bestellen.'}}[document.documentElement.lang]||{};
+  function t(s){return altre[s]||s}
   var stock=[
-    {n:'Carta fotografica A3',q:9,min:5,add:10,u:'risme'},
-    {n:'Inchiostro ciano',q:3,min:3,add:4,u:'cartucce'},
-    {n:'Pellicola adesiva',q:1,min:4,add:6,u:'rotoli'},
-    {n:'Pannelli rigidi 70×100',q:14,min:8,add:20,u:'pezzi'}
+    {n:t('Carta fotografica A3'),q:9,min:5,add:10,u:t('risme')},
+    {n:t('Inchiostro ciano'),q:3,min:3,add:4,u:t('cartucce')},
+    {n:t('Pellicola adesiva'),q:1,min:4,add:6,u:t('rotoli')},
+    {n:t('Pannelli rigidi 70×100'),q:14,min:8,add:20,u:t('pezzi')}
   ];
   var box=document.getElementById('items'),order=document.getElementById('order');
-  function status(a){return a.q===0?['low','Esaurito']:a.q<a.min?['low','Sotto scorta']:a.q===a.min?['edge','In esaurimento']:['','Ok']}
+  function status(a){return a.q===0?['low',t('Esaurito')]:a.q<a.min?['low',t('Sotto scorta')]:a.q===a.min?['edge',t('In esaurimento')]:['','Ok']}
   stock.forEach(function(a){
     var el=document.createElement('div');el.className='item';
     el.innerHTML='<div><b></b><div class="st"></div></div><div class="qty"><button type="button">−</button><output></output><button type="button">+</button></div><div class="bar"><i></i><u></u></div>';
     el.querySelector('b').textContent=a.n;
     var bs=el.querySelectorAll('.qty button');
-    bs[0].setAttribute('aria-label','Togli uno: '+a.n);bs[1].setAttribute('aria-label','Aggiungi uno: '+a.n);
+    bs[0].setAttribute('aria-label',t('Togli uno: ')+a.n);bs[1].setAttribute('aria-label',t('Aggiungi uno: ')+a.n);
     bs[0].addEventListener('click',function(){if(a.q>0){a.q--;paint()}});
     bs[1].addEventListener('click',function(){if(a.q<30){a.q++;paint()}});
     a.el=el;box.appendChild(el);
@@ -83,7 +88,7 @@
     stock.forEach(function(a){
       var s=status(a),max=Math.max(a.min*2,a.q);
       a.el.className='item '+s[0];
-      a.el.querySelector('.st').textContent=s[1]+' · minimo '+a.min+' '+a.u;
+      a.el.querySelector('.st').textContent=s[1]+t(' · minimo ')+a.min+' '+a.u;
       a.el.querySelector('output').textContent=a.q;
       a.el.querySelector('.bar i').style.width=(a.q/max*100)+'%';
       a.el.querySelector('.bar u').style.left=(a.min/max*100)+'%';
@@ -92,7 +97,7 @@
     var key=list.map(function(a){return a.n}).join('|');
     if(key===last&&order.children.length)return;
     last=key;order.innerHTML='';
-    if(!list.length){var e=document.createElement('li');e.className='empty';e.textContent='Niente da ordinare.';order.appendChild(e);return}
+    if(!list.length){var e=document.createElement('li');e.className='empty';e.textContent=t('Niente da ordinare.');order.appendChild(e);return}
     list.forEach(function(a){var li=document.createElement('li'),n=document.createElement('span'),q=document.createElement('em');n.textContent=a.n;q.textContent='+'+a.add+' '+a.u;li.appendChild(n);li.appendChild(q);order.appendChild(li)});
   }
   paint();

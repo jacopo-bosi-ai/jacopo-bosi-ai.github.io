@@ -43,6 +43,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .testa-contatti{position:relative;top:-2px;padding:7px 12px;border:1px solid rgba(255,74,46,.55);font-family:JBM,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:border-color .25s,background .25s}
 .testa-contatti:hover,.testa-contatti:focus-visible{border-color:var(--rec);background:rgba(255,74,46,.16)}
 
+/* pulsante della lingua: un <details>, quindi si apre anche senza JavaScript */
+.lingue{position:relative;top:-2px;font-family:JBM,monospace;font-size:12px;letter-spacing:.08em}
+.lingue summary{display:flex;align-items:center;gap:6px;list-style:none;cursor:pointer;padding:7px 10px;border:1px solid rgba(255,255,255,.2);color:var(--mu);transition:color .25s,border-color .25s}
+.lingue summary::-webkit-details-marker{display:none}
+.lingue summary:hover,.lingue summary:focus-visible,.lingue[open] summary{color:var(--tx);border-color:rgba(255,255,255,.5)}
+.lingue svg{width:14px;height:14px}
+.lingue ul{position:absolute;right:0;top:calc(100% + 6px);min-width:150px;margin:0;padding:5px 0;list-style:none;background:#0b1022;border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.lingue li a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;text-decoration:none;color:var(--mu)}
+.lingue li a:hover,.lingue li a:focus-visible{color:var(--tx);background:rgba(255,255,255,.07)}
+.lingue li a[aria-current]{color:var(--tx)}
+.lingue li a[aria-current]::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--rec)}
+
 /* ---------- passaggio tra le pagine, dove il browser lo supporta ---------- */
 @view-transition{navigation:auto}
 ::view-transition-old(root){animation:esce .17s ease both}
@@ -151,6 +163,9 @@ h1 em{font-style:normal;color:var(--rec)}
   .menu a{padding:8px 7px 13px;font-size:10px;letter-spacing:.04em}
   /* sul telefono "Contatti" sta in alto accanto al logo e il menu delle pagine resta sulla sua riga */
   .testa-contatti{order:1;top:0;margin-left:auto;padding:6px 10px;font-size:10px;letter-spacing:.04em}
+  .lingue{order:1;top:0;margin-left:-6px;font-size:10px;letter-spacing:.04em}
+  .lingue summary{padding:6px 8px;gap:5px}
+  .lingue svg{width:12px;height:12px}
   .menu{order:2;width:100%;margin-left:0}
   .pie-contatti{scroll-margin-top:130px}
   .pie{grid-template-columns:1fr;gap:28px;padding-top:40px;padding-bottom:32px}

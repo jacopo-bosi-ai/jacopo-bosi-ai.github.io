@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jacopo Bosi · Automations and prototypes</title>
+<meta name="description" content="For each one: the problem, how it works and the choices behind it. You can click and try.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Jacopo Bosi">
+<meta property="og:url" content="https://jacopo-bosi-ai.github.io/en/automazioni/">
+<meta property="og:title" content="Jacopo Bosi · Automations and prototypes">
+<meta property="og:description" content="For each one: the problem, how it works and the choices behind it. You can click and try.">
+<meta property="og:image" content="https://jacopo-bosi-ai.github.io/assets/anteprima-automazioni.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jacopo Bosi · Automations and prototypes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="it" href="https://jacopo-bosi-ai.github.io/automazioni/">
+<link rel="alternate" hreflang="en" href="https://jacopo-bosi-ai.github.io/en/automazioni/">
+<link rel="alternate" hreflang="es" href="https://jacopo-bosi-ai.github.io/es/automazioni/">
+<link rel="alternate" hreflang="fr" href="https://jacopo-bosi-ai.github.io/fr/automazioni/">
+<link rel="alternate" hreflang="de" href="https://jacopo-bosi-ai.github.io/de/automazioni/">
+<link rel="alternate" hreflang="x-default" href="https://jacopo-bosi-ai.github.io/en/automazioni/">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="preload" href="../../assets/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="../../assets/base.css">
+<link rel="stylesheet" href="../../assets/lavori.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body id="inizio">
+<div id="bg" aria-hidden="true"><i class="base"></i><i class="lume" id="lume"></i><i class="grana"></i><i class="vignetta"></i></div>
+
+<header class="testata">
+  <div class="wrap">
+    <a class="logo" href="../../en/"><img src="../../assets/logo.svg" width="157" height="34" alt="Jacopo Bosi"></a>
+    <nav class="menu" aria-label="Pages">
+      <a href="../../en/">Home</a>
+      <a href="../../en/automazioni/" aria-current="page">Automations<i class="rec" aria-hidden="true"></i></a>
+      <a href="../../en/assistenti/">Assistants</a>
+      <a href="../../en/contenuti/">Content</a>
+    </nav>
+    <a class="testa-contatti" href="#contatti">Contact</a>
+    <details class="lingue"><summary aria-label="Language"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.5 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.5-3.8-9S9.5 5.4 12 3z"/></svg><span>EN</span></summary><ul><li><a href="../../automazioni/" lang="it" hreflang="it" data-lingua="it">Italiano</a></li><li><a href="../../en/automazioni/" lang="en" hreflang="en" data-lingua="en" aria-current="true">English</a></li><li><a href="../../es/automazioni/" lang="es" hreflang="es" data-lingua="es">Español</a></li><li><a href="../../fr/automazioni/" lang="fr" hreflang="fr" data-lingua="fr">Français</a></li><li><a href="../../de/automazioni/" lang="de" hreflang="de" data-lingua="de">Deutsch</a></li></ul></details>
+  </div>
+</header>
+
+<main>
+<div class="hero wrap">
+  <p class="mono appare"><span class="dot"></span>Jacopo Bosi · AI Specialist · automations, assistants and content</p>
+  <h1 class="appare" style="--d:70ms">Things I have<br>built<em>.</em></h1>
+  <p class="lead appare" style="--d:140ms">For each one: the problem, how it works and the choices behind it. You can click and try.</p>
+  <nav class="griglia" aria-label="Projects on this page">
+    <a class="card fuoco-el appare" style="--d:0ms" href="#analisi"><span class="spia"></span><span class="mono">01 · Automation</span><b>Google profile analysis</b><p>From a request on a website to a report ready to send</p><span class="apri">Go <span>↓</span></span></a>
+    <a class="card fuoco-el appare" style="--d:90ms" href="#team"><span class="spia"></span><span class="mono">02 · AI agents</span><b>A team of coding agents</b><p>Set up from scratch, behind the agency's management software</p><span class="apri">Go <span>↓</span></span></a>
+    <a class="card fuoco-el appare" style="--d:180ms" href="#inventario"><span class="spia"></span><span class="mono">03 · Desktop app</span><b>Lab inventory</b><p>What to order and how much, worked out automatically</p><span class="apri">Go <span>↓</span></span></a>
+  </nav>
+</div>
+
+<!-- ==================== 01 ==================== -->
+<section class="work" id="analisi">
+ <div class="wrap">
+  <p class="mono">01 · Automation</p>
+  <h2>Google profile analysis</h2>
+  <p class="state"><i></i>Connected to the website and tested live · October 2026</p>
+
+  <div class="two">
+    <div class="box fuoco-el quieto"><h3>The problem</h3><p>People who ask for an analysis of their Google presence type in a name and an address by hand. You need to find the right profile, read its data and give back something clear.</p></div>
+    <div class="box fuoco-el quieto"><h3>The solution</h3><p>A chain in Make that goes from the request to a PDF report scored from 0 to 100. When something is unclear, it flags it and asks a person to check.</p></div>
+  </div>
+
+  <h3>How it works</h3>
+  <div class="controls js-only">
+    <button class="btn" id="runClear" type="button">▶ Follow a clear case</button>
+    <button class="btn" id="runDoubt" type="button">▶ Follow a doubtful case</button>
+  </div>
+  <div class="flow">
+    <ol class="steps" id="steps">
+      <li data-path="both"><button type="button" data-t="The request arrives" data-k="Webhook" data-d="The form on the website notifies Make right away. The request is saved in a log, so it isn't lost if something breaks later. Duplicates are flagged."><b>The request arrives</b><small>webhook · Google Sheets</small><span class="nojs-text">The website form notifies Make; the request is saved and duplicates are flagged.</span></button></li>
+      <li data-path="both"><button type="button" data-t="AI tidies up the text" data-k="Claude" data-d="From the hand-typed text it copies out name, street, number, postcode and city. A check makes sure it hasn't added anything of its own."><b>AI tidies up the text</b><small>Claude + check</small><span class="nojs-text">Copies out name and address; a check makes sure nothing was made up.</span></button></li>
+      <li data-path="both"><button type="button" data-t="Finds the profile and decides" data-k="Google Places" data-d="It searches in several ways and measures how closely the profile found matches the one requested. The result is either clear or doubtful."><b>Finds the profile and decides</b><small>Google Places API</small><span class="nojs-text">Measures the match: the case is clear or doubtful.</span></button></li>
+      <li data-path="doubt"><button type="button" data-t="Doubtful case: it gets flagged" data-k="Internal mini-report" data-d="The request is marked “to handle by hand”, with the reasons and an internal mini-report. If the profile found is still credible, the full analysis goes ahead; otherwise the chain stops here and waits for a person."><b>Doubt: flags it</b><small>only in the doubtful case</small><span class="nojs-text">Marked to handle by hand, with the reasons. If the profile is credible, the analysis goes on.</span></button></li>
+      <li data-path="both"><button type="button" data-t="Orders reviews and posts" data-k="API + callback webhook" data-d="Collecting them takes minutes. Instead of checking over and over, the data service notifies Make with a second webhook when it's done."><b>Orders reviews and posts</b><small>DataForSEO · webhook</small><span class="nojs-text">The service notifies Make when the data is ready.</span></button></li>
+      <li data-path="both"><button type="button" data-t="Calculates the score" data-k="Scoring logic" data-d="It reads the updated profile, puts the data together and calculates a score from 0 to 100, with areas and strengths."><b>Calculates the score</b><small>from 0 to 100</small><span class="nojs-text">Score with areas and strengths.</span></button></li>
+      <li data-path="both"><button type="button" data-t="Creates and checks the PDF" data-k="HTML → PDF" data-d="It produces a report for the person who asked and a fuller analysis for internal use. The PDF goes through an automatic check before reaching a person."><b>Creates and checks the PDF</b><small>report + internal analysis</small><span class="nojs-text">Report and internal analysis, with an automatic check.</span></button></li>
+      <li data-path="clear"><button type="button" data-t="Ready to send" data-k="Human check" data-d="Here the chain hands the work to a person, who looks at the report and sends the email. It's a deliberate choice: the first design also included automatic sending."><b>Ready to send</b><small>clear case · sent by hand, by choice</small><span class="nojs-text">By choice, a person checks the report and sends the email.</span></button></li>
+      <li data-path="doubt"><button type="button" data-t="To handle by hand" data-k="Human check" data-d="The report is ready, but the request stays flagged: before sending, a person checks it's the right business. Nothing goes to the requester automatically."><b>To handle by hand</b><small>doubtful case · a person decides</small><span class="nojs-text">A person checks it's the right business.</span></button></li>
+    </ol>
+    <div class="detail frame" id="detail" aria-live="polite">
+      <span class="mono" id="dk">Click a step</span>
+      <h4 id="dt">Follow a request from start to finish</h4>
+      <p id="dd">Pick a step, or play one of the two paths.</p>
+    </div>
+  </div>
+
+  <h3>The structure in Make</h3>
+  <p class="intro">Five scenarios, built and tested one by one, 138 modules in total. They hand work to each other through a shared log.<span class="js-only note">Click a scenario to see its steps.</span></p>
+  <div class="make" id="make">
+    <div class="mk-alto">
+      <button type="button" class="sc js-sc" data-p="mk-nuovo" aria-pressed="true"><b>1 · New contact</b><span>starts from the website form</span><span class="num">47 modules</span></button>
+      <div class="ponte"><span>the data service<br>says when it's done</span><i aria-hidden="true"></i></div>
+      <button type="button" class="sc js-sc" data-p="mk-dati" aria-pressed="false"><b>2 · Data ready</b><span>score, two PDFs, check</span><span class="num">41 modules</span></button>
+    </div>
+    <div class="registro"><b>Shared log</b><span>Google Sheets · each scenario reads a row's status and writes the next one</span></div>
+    <div class="mk-basso">
+      <button type="button" class="sc js-sc" data-p="mk-riprese" aria-pressed="false"><b>3 · Resumes</b><span>restarts what a person confirms</span><span class="num">17 modules</span></button>
+      <button type="button" class="sc js-sc" data-p="mk-email" aria-pressed="false"><b>4 · Check emails</b><span>alerts the team, never the contact</span><span class="num">12 modules</span></button>
+      <button type="button" class="sc js-sc" data-p="mk-sentinelle" aria-pressed="false"><b>5 · Sentinels</b><span>notices if Google changes its data</span><span class="num">21 modules</span></button>
+    </div>
+    <div class="pannelli" id="pannelli" aria-live="polite">
+      <div class="pannello on" id="mk-nuovo">
+        <h4>New contact</h4>
+        <ul>
+          <li><i>Webhook</i><span>The request arrives from the website form</span></li>
+          <li><i>Log</i><span>Saves it and checks whether it has already arrived</span></li>
+          <li><i>Claude</i><span>Copies name and address from the hand-typed text</span></li>
+          <li><i>Code</i><span>Checks that nothing was added</span></li>
+          <li><i>Google Places</i><span>Searches for the profile in several ways</span></li>
+          <li><i>Code</i><span>Picks the profile and says how sure it is</span></li>
+          <li class="umano"><i>Fork</i><span>Doubt: internal mini-report, the request is handled by hand</span></li>
+          <li><i>DataForSEO</i><span>Credible profile, not analysed before: orders the reviews</span></li>
+        </ul>
+      </div>
+      <div class="pannello" id="mk-dati">
+        <h4>Data ready</h4>
+        <ul>
+          <li><i>Webhook</i><span>On the first notice it also orders the posts, on the second it starts</span></li>
+          <li><i>Log</i><span>Checks that the case is really waiting</span></li>
+          <li><i>DataForSEO · Places</i><span>Collects reviews, posts and the updated profile</span></li>
+          <li><i>Code</i><span>Calculates the score from 0 to 100</span></li>
+          <li class="umano"><i>Fork</i><span>Incomplete data: no score, noted in the log</span></li>
+          <li><i>PDF · Drive</i><span>Creates the report and the internal analysis</span></li>
+          <li><i>Code</i><span>Checks the PDF automatically</span></li>
+          <li><i>Log</i><span>Marks it “ready to send” or “to handle by hand”</span></li>
+        </ul>
+      </div>
+      <div class="pannello" id="mk-riprese">
+        <h4>Resumes</h4>
+        <ul>
+          <li><i>Every hour, 8am-8pm</i><span>Looks for stalled cases that a person has confirmed</span></li>
+          <li><i>Log</i><span>Takes them on, so they don't start twice</span></li>
+          <li><i>Code</i><span>Checks the link of the confirmed profile</span></li>
+          <li class="umano"><i>Fork</i><span>Invalid link or profile already analysed: back to a person</span></li>
+          <li><i>DataForSEO</i><span>Orders the data: “Data ready” takes it from here</span></li>
+        </ul>
+      </div>
+      <div class="pannello" id="mk-email">
+        <h4>Check emails</h4>
+        <ul>
+          <li><i>Every hour, 8am-8pm</i><span>Looks for ready or stalled cases not yet reported</span></li>
+          <li><i>Drive · Email</i><span>Case ready: internal email with the text and the PDF attached</span></li>
+          <li class="umano"><i>Email</i><span>Case stalled: alert with the reason and the links</span></li>
+          <li><i>Log</i><span>Records the alert, so it isn't repeated</span></li>
+        </ul>
+      </div>
+      <div class="pannello" id="mk-sentinelle">
+        <h4>Sentinels</h4>
+        <ul>
+          <li><i>Scheduled check</i><span>Rereads five sample profiles, one per type of business</span></li>
+          <li><i>DataForSEO · Places</i><span>Downloads the current data</span></li>
+          <li><i>Code</i><span>Compares it with the starting snapshot</span></li>
+          <li class="umano"><i>Fork</i><span>Some data disappears: it waits, rereads and raises the alarm only if confirmed</span></li>
+          <li><i>Log</i><span>Notes the event and warns about the cases affected</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>The documents it produces</h3>
+  <div class="docs">
+    <a class="doc fuoco-el" href="../../assets/esempio-report-cliente.pdf" target="_blank" rel="noopener">
+      <span class="foglio"><img src="../../assets/esempio-report-cliente.jpg" width="600" height="849" loading="lazy" alt="First page of the report: score 62 out of 100 and five areas"></span>
+      <span class="testo"><span class="mono">PDF · 2 pages · in Italian</span><b>Report for the person who asked</b><span class="d">The score, the five areas and what already works.</span><span class="apri">Open the PDF →</span></span>
+    </a>
+    <a class="doc fuoco-el" href="../../assets/esempio-analisi-interna.pdf" target="_blank" rel="noopener">
+      <span class="foglio"><img src="../../assets/esempio-analisi-interna.jpg" width="600" height="849" loading="lazy" alt="First page of the internal analysis: profile choice, score and indicators"></span>
+      <span class="testo"><span class="mono">PDF · 4 pages · in Italian</span><b>Full analysis, for internal use</b><span class="d">How the profile was chosen, every indicator, where points are lost.</span><span class="apri">Open the PDF →</span></span>
+    </a>
+  </div>
+  <p class="note">Generated by the system on a real profile and anonymised, with some sample data: the names, contacts and brands shown are made up.</p>
+
+  <h3>Choices and limits</h3>
+  <div class="limits">
+    <div><b>Sent by hand, by choice</b><span>Sending can be automated and was in the first design. At the agency I was asked to leave the last check and the sending to a person.</span></div>
+    <div><b>Careful when in doubt</b><span>When the profile isn't certain, a person decides.</span></div>
+    <div><b>Starts from public data</b><span>It uses what Google makes visible and updates when Google changes.</span></div>
+    <div><b>A score that gets sharper</b><span>The scoring model is designed to improve with the people who use it.</span></div>
+  </div>
+
+  <h3>How I built it</h3>
+  <p>In Make, with Claude's help, testing every step before moving on. Score and report were tested on 41 real profiles; if a service fails, the chain retries on its own.</p>
+  <div class="tags"><span>Make</span><span>Claude</span><span>Google Places</span><span>DataForSEO</span><span>Google Sheets · Drive</span><span>Webhook</span></div>
+ </div>
+</section>
+
+<!-- ==================== 02 ==================== -->
+<section class="work" id="team">
+ <div class="wrap">
+  <p class="mono">02 · AI agents</p>
+  <h2>A team of coding agents</h2>
+  <p class="state"><i></i>At the heart of daily development during my time at the agency</p>
+
+  <div class="two">
+    <div class="box fuoco-el quieto"><h3>The project</h3><p>The agency's internal management software: together with my manager, I contributed to a web platform designed around the teams' workflows and client relationships.</p></div>
+    <div class="box fuoco-el quieto"><h3>My part</h3><p>I set up from scratch the team of agents that develops it and plugged it into Paperclip, an open source platform that has several agents working from one task board. I optimised the workflows on my own, for both usage and results.</p></div>
+  </div>
+
+  <h3>The team: two write code, the others guide and check</h3>
+  <div class="team">
+  <div class="roles" id="roles">
+    <button type="button" data-d="Coordinates the team and watches the board so no task gets stuck."><b>Coordinator</b><span class="eng">Claude</span><span class="nojs-text">Coordinates the team.</span></button>
+    <button type="button" data-d="Decides what comes next: splits the work into tasks and orders them."><b>Planner</b><span class="eng">Claude</span><span class="nojs-text">Splits the work into tasks.</span></button>
+    <button type="button" data-d="Before any code is written, maps where to act and what to connect."><b>Explorer</b><span class="eng">Codex</span><span class="nojs-text">Maps where to act.</span></button>
+    <button type="button" class="writes" data-d="Writes what runs behind the scenes: server, data, permissions."><b>Backend developer</b><span class="eng">Claude · writes code</span><span class="nojs-text">Server and data.</span></button>
+    <button type="button" class="writes" data-d="Builds the interface and its look, consistent with the product's style."><b>Interface developer</b><span class="eng">Claude · writes code</span><span class="nojs-text">The screens.</span></button>
+    <button type="button" data-d="Looks for the project's typical mistakes before the work is closed."><b>Reviewer</b><span class="eng">Claude</span><span class="nojs-text">Looks for mistakes.</span></button>
+    <button type="button" data-d="Checks permissions and security: who can do what."><b>Permissions and security</b><span class="eng">Codex</span><span class="nojs-text">Who can do what.</span></button>
+    <button type="button" data-d="Opens the page in the browser and tries it as a person would."><b>Tester</b><span class="eng">Claude</span><span class="nojs-text">Tests in the browser.</span></button>
+    <button type="button" data-d="Measures the quality of what the AI features generate."><b>AI feature testing</b><span class="eng">Codex</span><span class="nojs-text">Measures AI output.</span></button>
+    <button type="button" data-d="Keeps memory and documents, so every agent starts informed."><b>Chronicler</b><span class="eng">Codex</span><span class="nojs-text">Memory and documents.</span></button>
+    <button type="button" data-d="Watches the team, not the product: judges whether each agent pays off and suggests fixes."><b>Team lead</b><span class="eng">Codex</span><span class="nojs-text">Rates the team.</span></button>
+  </div>
+  <p class="roledetail js-only" id="roledetail" aria-live="polite">Click a role to see what it does.</p>
+  </div>
+  <p class="note">Two engines, Claude and OpenAI Codex. Setup as of late September 2026.</p>
+
+  <h3>The life of a task</h3>
+  <div class="controls js-only"><button class="btn" id="runCycle" type="button">▶ Follow a task</button></div>
+  <ol class="cycle" id="cycle">
+    <li><button type="button" data-d="It comes from the work plan and lands on the board."><i>1</i><b>Task</b><span class="nojs-text">From plan to board.</span></button></li>
+    <li><button type="button" data-d="The explorer says where to work and what to connect."><i>2</i><b>Map</b><span class="nojs-text">Where to act.</span></button></li>
+    <li><button type="button" data-d="The developer works on a separate branch, never on the main one."><i>3</i><b>Writing</b><span class="nojs-text">On a separate branch.</span></button></li>
+    <li><button type="button" data-d="Who will be able to do what gets checked."><i>4</i><b>Permissions</b><span class="nojs-text">Who can do what.</span></button></li>
+    <li><button type="button" data-d="The reviewer looks for mistakes; if there are any, the work goes back between agents."><i>5</i><b>Review</b><span class="nojs-text">Goes back if needed.</span></button></li>
+    <li><button type="button" data-d="The tester opens the browser, tries it and attaches screenshots."><i>6</i><b>Testing</b><span class="nojs-text">Tests in the browser.</span></button></li>
+    <li class="human"><button type="button" data-d="Here a person decides: reads and approves. No agent can do it."><i>7</i><b>Green light</b><span class="nojs-text">A person approves.</span></button></li>
+    <li><button type="button" data-d="The approved work goes into the main branch."><i>8</i><b>Merge</b><span class="nojs-text">Into the main branch.</span></button></li>
+    <li><button type="button" data-d="The chronicler records what changed."><i>9</i><b>Memory</b><span class="nojs-text">Everything is noted.</span></button></li>
+  </ol>
+  <p class="roledetail js-only" id="cycledetail" aria-live="polite">Click a step, or follow a task from the start. The red dashed line is the human step.</p>
+
+  <h3>When an agent stops</h3>
+  <div class="controls chips js-only">
+    <button class="btn" type="button" data-lv="0">Where to put a file</button>
+    <button class="btn" type="button" data-lv="1">The name of a menu item</button>
+    <button class="btn" type="button" data-lv="2">Changing the database</button>
+    <button class="btn" type="button" data-lv="0">Sending work back</button>
+    <button class="btn" type="button" data-lv="1">What users of the platform see</button>
+    <button class="btn" type="button" data-lv="2">Changing a permission</button>
+  </div>
+  <div class="levels" id="levels" aria-live="polite">
+    <div class="lv" style="--c:var(--ok)"><b>Green: decides alone</b><span>Choices that another change can undo. It goes ahead.</span></div>
+    <div class="lv" style="--c:var(--warn)"><b>Yellow: parks it</b><span>Prepares the options and moves on. After 12 hours with no answer it takes the recommended one and says so.</span></div>
+    <div class="lv" style="--c:var(--rec)"><b>Red: waits</b><span>Merges, database, permissions, anything irreversible or going outside. It doesn't move without a person.</span></div>
+  </div>
+
+  <h3>Usage under control</h3>
+  <div class="stats">
+    <div><b>−45%</b><span>the project instructions loaded at the start of every job</span></div>
+    <div class="words"><p>A cap on parallel runs and an automatic brake on usage</p></div>
+  </div>
+  <div class="usage" aria-hidden="true"><i style="width:56%;background:var(--rec)" title="Rereading the conversation: 56%"></i><i style="width:32%;background:var(--warn)" title="Writing to memory: 32%"></i><i style="width:12%;background:var(--tx)" title="Text produced by the AI: 12%"></i></div>
+  <div class="legend"><span style="--c:var(--rec)">56% rereading the conversation</span><span style="--c:var(--warn)">32% writing to memory</span><span style="--c:var(--tx)">12% text produced</span></div>
+  <p class="note">Where usage went: measured on the first 38 AI-assisted development sessions (6,576 calls, June and July 2026). Hence the choice to give long reading to agents that bring back only what's needed.</p>
+
+  <h3>Method choices</h3>
+  <div class="limits">
+    <div><b>No agent approves</b><span>Work enters the main branch only with a person's OK.</span></div>
+    <div><b>Knowledge gets written down</b><span>Paperclip doesn't know the project: I wrote dedicated skills for four roles.</span></div>
+    <div><b>The right engine for the role</b><span>Several roles that don't write code run on Codex, to spread usage.</span></div>
+    <div><b>Scheduled checks</b><span>Nightly verification runs and a weekly usage report.</span></div>
+  </div>
+  <div class="tags"><span>Paperclip</span><span>Claude</span><span>Claude Code</span><span>OpenAI Codex</span><span>Dedicated skills</span><span>Git</span></div>
+  <p class="invito"><a class="contact fuoco-el vai giu" href="#contatti">Contact me <span aria-hidden="true">↓</span></a></p>
+ </div>
+</section>
+
+<!-- ==================== 03 ==================== -->
+<section class="work" id="inventario">
+ <div class="wrap">
+  <p class="mono">03 · Windows desktop app</p>
+  <h2>Lab inventory</h2>
+  <p class="state"><i></i>Delivered, updated and in use</p>
+
+  <div class="two">
+    <div class="box fuoco-el quieto"><h3>The problem</h3><p>A print lab tracked its materials in an Excel sheet coloured by hand. They needed to know at any moment what to order and how much, without having to read the colours.</p></div>
+    <div class="box fuoco-el quieto"><h3>The solution</h3><p>An app on the lab's PC, no internet needed. Each item has a threshold; status and order list are calculated automatically, with suppliers, holidays, export and backups.</p></div>
+  </div>
+
+  <h3>The app, on video</h3>
+  <figure class="video senza-salvare">
+    <video data-loop controls muted loop preload="none" playsinline disablepictureinpicture disableremoteplayback controlslist="nodownload" width="1920" height="1080" poster="../../assets/inventario-anteprima.jpg" aria-label="The inventory app at work, with made-up data">
+      <source src="../../assets/inventario-demo.mp4" type="video/mp4">
+    </video>
+    <figcaption class="note">The real app, shown with made-up data.</figcaption>
+  </figure>
+
+  <h3>Try the logic</h3>
+  <div class="demo js-only">
+    <div class="items" id="items"></div>
+    <aside class="order frame">
+      <span class="mono">To order</span>
+      <ul id="order" aria-live="polite"></ul>
+      <p class="note">A simplified demo with made-up items, rebuilt for this page: it isn't the app and holds none of its data. The white mark is the minimum stock.</p>
+    </aside>
+  </div>
+  <noscript><p>Each item has a minimum stock: when the quantity drops below it, it goes on the order list by itself.</p></noscript>
+
+  <h3>Choices and next steps</h3>
+  <div class="limits">
+    <div><b>Local, by choice</b><span>It works without internet and the data stays on the lab's computer.</span></div>
+    <div><b>Simple to use</b><span>Quantities are corrected with a click on plus or minus: it's made for non-technical people.</span></div>
+    <div><b>Ordering stays with people</b><span>The app prepares the list; a person checks and decides.</span></div>
+    <div><b>Ready to grow</b><span>Usage forecasts, barcodes and links to suppliers are possible next steps.</span></div>
+  </div>
+
+  <h3>How I built it</h3>
+  <p>By directing AI agents (Claude Code): from requirements to delivery, with updates after real use in the lab and data kept through every new version.</p>
+  <div class="tags"><span>Claude Code</span><span>React</span><span>Tauri</span><span>SQLite</span><span>Offline</span></div>
+ </div>
+</section>
+</main>
+
+<footer class="piede">
+  <div class="wrap">
+    <div class="pie">
+      <div class="pie-marca">
+        <a href="../../en/"><img src="../../assets/logo.svg" width="157" height="34" alt="Jacopo Bosi, back to home"></a>
+        <p>AI Specialist<br>Rome area, Italy</p>
+      </div>
+      <nav class="pie-pagine" aria-label="Pages, footer">
+        <p class="pie-titolo">Pages</p>
+        <ul>
+          <li><a href="../../en/">Home</a></li>
+          <li><a href="../../en/automazioni/" aria-current="page">Automations</a></li>
+          <li><a href="../../en/assistenti/">Assistants</a></li>
+          <li><a href="../../en/contenuti/">Content</a></li>
+        </ul>
+      </nav>
+      <div class="pie-contatti" id="contatti">
+        <p class="pie-titolo">Contact</p>
+        <ul>
+          <li><a class="posta" data-u="jacopo.b.dm" data-d="gmail.com"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.6 7 8.4 6 8.4-6"/></svg></i><span><span class="eti">Email</span><span class="valore">jacopo.b.dm (at) gmail.com</span></span></a></li>
+          <li><a class="telefono" data-n="39|349|009|6108"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><span><span class="eti">Phone</span><span class="valore">in the CV</span></span></a></li>
+          <li><a href="https://www.linkedin.com/in/jacopo-bosi-ai/" rel="noopener"><i class="ico" aria-hidden="true"><svg class="in" viewBox="0 0 24 24"><rect x="1.5" y="1.5" width="21" height="21" fill="#fff"/><path fill="#0A66C2" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></i><span><span class="eti">LinkedIn</span><span class="valore">in/jacopo-bosi-ai</span></span></a></li>
+        </ul>
+      </div>
+      <div class="pie-cv">
+        <p class="pie-titolo">CV</p>
+        <a class="contact fuoco-el" href="../../assets/CV-Jacopo-Bosi-completo-EN.pdf" download="CV-Jacopo-Bosi-completo-EN.pdf">Download my CV&nbsp;↓</a>
+        <p class="pie-sotto">The full version, in English</p>
+      </div>
+    </div>
+    <div class="pie-fondo mono"><span><span class="dot"></span>© 2026 Jacopo Bosi</span><a href="#inizio">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script src="../../assets/automazioni.js"></script>
+<script src="../../assets/sito.js"></script>
+</body>
+</html>
